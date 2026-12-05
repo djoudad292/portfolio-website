@@ -1,12 +1,11 @@
 import Link from 'next/link'
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
 
-import { email, whatsappUrl } from '@/lib/socials'
-import { PRICE_ANCHOR, TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE } from '@/lib/positioning'
+import { email } from '@/lib/socials'
+import { TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE } from '@/lib/positioning'
 
 const NAV = [
   { href: '#work', label: 'Work' },
-  { href: '#pricing', label: 'Pricing' },
   { href: '#benchmark', label: 'Benchmark' },
   { href: '#audit', label: 'Free audit' },
   { href: '#contact', label: 'Contact' },
@@ -14,11 +13,6 @@ const NAV = [
 
 /**
  * Site footer.
- *
- * The site previously had none: every route ended mid-page with no sitemap, no
- * contact route and no legal or availability line, so a visitor who scrolled to
- * the bottom had nowhere to go. This carries the route map plus the one
- * commercial anchor, imported from lib/positioning so it cannot drift.
  */
 export function Footer() {
   return (
@@ -30,7 +24,7 @@ export function Footer() {
               {AGENCY_NAME}
             </p>
             <p className="mt-3 max-w-[36ch] text-sm leading-relaxed text-muted-foreground">
-              {AGENCY_TAGLINE}. {PRICE_ANCHOR}.
+              {AGENCY_TAGLINE}.
             </p>
             <p className="mt-4 font-mono text-xs text-muted-foreground">
               {TIMEZONE_CLAIM}
@@ -90,17 +84,6 @@ export function Footer() {
                 >
                   <Linkedin className="size-3.5" aria-hidden />
                   LinkedIn (Owner)
-                  <ArrowUpRight className="size-3 opacity-50" aria-hidden />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary"
-                >
-                  WhatsApp
                   <ArrowUpRight className="size-3 opacity-50" aria-hidden />
                 </a>
               </li>

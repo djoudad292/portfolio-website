@@ -5,18 +5,3 @@ export const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/djaouad-frih" },
   { label: "Email", href: `mailto:${email}` },
 ]
-
-// WhatsApp direct channel.
-//
-// wa.me/<number> opens a chat in WhatsApp — web or app — without the visitor
-// having to save the number first, which is the point: it removes the "save
-// contact, then find the chat" step that kills cold traffic on mobile.
-// `?text=` prefills the composer so the visitor never starts from a blank box.
-export const WHATSAPP_NUMBER = "213780688125"
-
-export const WHATSAPP_TEXT =
-  "Hi, I'd like to schedule the free retrieval audit on my documents."
-
-export const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  WHATSAPP_TEXT
-)}`

@@ -1,6 +1,6 @@
 import { ArrowRight, Check, X } from 'lucide-react'
 
-import { AUDIT_OFFER, PRICE_ANCHOR } from '@/lib/positioning'
+import { AUDIT_OFFER } from '@/lib/positioning'
 import { Section } from '@/components/section'
 import { SectionCard } from '@/components/section-card'
 import { SectionHeading } from '@/components/section-heading'
@@ -215,17 +215,15 @@ export function AuditSection() {
           </h2>
           <p className="mt-3 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground sm:text-base">
             A folder of documents, a link to a knowledge base, or a description of the system
-            that isn&rsquo;t performing. {AUDIT_OFFER.duration} later you get the report. If you
-            want to keep building afterwards, the audit comes off the price —{' '}
-            {PRICE_ANCHOR.toLowerCase()}.
+            that isn&rsquo;t performing. {AUDIT_OFFER.duration} later you get the report.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <EnquiryLink preset="audit" size="lg">
               Request the audit
               <ArrowRight className="size-4" aria-hidden />
             </EnquiryLink>
-            <ButtonLink href="#pricing" variant="secondary" size="lg">
-              See the full price map
+            <ButtonLink href="#benchmark" variant="secondary" size="lg">
+              See the benchmark
             </ButtonLink>
           </div>
           <p className="mt-6 font-mono text-xs text-muted-foreground">

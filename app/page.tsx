@@ -11,15 +11,14 @@ import { AboutSection } from '@/components/sections/about'
 import { AuditSection } from '@/components/sections/audit'
 import { BenchmarkSection } from '@/components/sections/benchmark'
 import { ContactSection } from '@/components/sections/contact'
-import { PricingSection } from '@/components/sections/pricing'
 import { WorkSection } from '@/components/sections/work'
 
-import { AUDIT_OFFER, PRICE_ANCHOR, TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE } from '@/lib/positioning'
+import { AUDIT_OFFER, TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE } from '@/lib/positioning'
 
 export const metadata: Metadata = {
   title: `${AGENCY_NAME} | ${AGENCY_TAGLINE}`,
   description:
-    'We build retrieval layers and agent loops that run on your existing Postgres estate and monolith, scored against your own documents before a single prompt is written. Fixed price. Full builds start at $3,500.',
+    'We build retrieval layers and agent loops that run on your existing Postgres estate and monolith, scored against your own documents before a single prompt is written. Source handed over.',
   alternates: { canonical: 'https://djaouad.is-a.dev' },
 }
 
@@ -31,7 +30,7 @@ const process = [
   },
   {
     step: '02',
-    title: 'Fixed-price scope',
+    title: 'Scoped specification',
     body: 'The audit becomes a written spec with acceptance criteria and a deploy-gating eval.',
   },
   {
@@ -43,7 +42,6 @@ const process = [
 
 const dontDo = [
   "We're not a full-service digital agency.",
-  "We don't take work where we're the cheapest credible option.",
   "We don't start engagements without written scope and acceptance criteria.",
   "We'll tell you if your project is a SaaS subscription rather than a build.",
 ]
@@ -52,8 +50,7 @@ const dontDo = [
  * The whole site. One document, no sub-routes.
  *
  * Order follows how a buyer actually decides: what this is, proof it has been
- * done, proof it is measured, the low-risk way in, how the work runs, what it
- * costs, what is out of scope, then the form.
+ * done, proof it is measured, the low-risk way in, how the work runs, then the form.
  */
 export default function Home() {
   return (
@@ -62,7 +59,7 @@ export default function Home() {
       <Section className="pb-12 pt-28 sm:pb-16 sm:pt-32 lg:pt-36">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-14">
           <div className="min-w-0">
-            <Eyebrow>Measured AI systems · Full-stack engineering · Fixed price</Eyebrow>
+            <Eyebrow>Measured AI systems · Full-stack engineering</Eyebrow>
 
             <h1 className="mt-6 font-display text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
               Your AI support agent should be measured before you trust it. We build it that way.
@@ -71,7 +68,7 @@ export default function Home() {
             <p className="mt-6 max-w-[var(--prose-max)] text-lg leading-relaxed text-muted-foreground">
               We build retrieval layers and agent loops that run on your existing Postgres
               estate and monolith, scored against your own documents before a single prompt
-              is written. Fixed price. {PRICE_ANCHOR}.
+              is written. Source handed over.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -112,14 +109,6 @@ export default function Home() {
                   <span className="ml-2 font-sans text-sm text-muted-foreground">
                     {AUDIT_OFFER.duration}
                   </span>
-                </dd>
-              </div>
-              <div className="border-t border-border pt-4">
-                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                  Full builds
-                </dt>
-                <dd className="mt-1 font-display text-2xl tracking-tight text-primary">
-                  From $3,500
                 </dd>
               </div>
               <div className="border-t border-border pt-4">
@@ -172,9 +161,6 @@ export default function Home() {
           ))}
         </ol>
       </Section>
-
-      {/* -------------------------------------------------------- What it costs */}
-      <PricingSection />
 
       {/* --------------------------------------------------- Scope discipline */}
       <Section id="scope">

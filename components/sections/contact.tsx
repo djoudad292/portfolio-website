@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { AlertCircle, ArrowUpRight, Check, Github, Linkedin, Loader2, Mail, Send } from 'lucide-react'
 
-import { email, whatsappUrl } from '@/lib/socials'
+import { email } from '@/lib/socials'
 import { Button } from '@/components/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -112,13 +112,6 @@ export function ContactSection() {
       href: `mailto:${email}`,
       icon: Mail,
       external: false,
-    },
-    {
-      label: 'WhatsApp',
-      value: 'Message directly',
-      href: whatsappUrl,
-      icon: ArrowUpRight,
-      external: true,
     },
     {
       label: 'GitHub',
