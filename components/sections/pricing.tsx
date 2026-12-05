@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import { Check, X } from 'lucide-react'
 
 import {
@@ -11,25 +10,22 @@ import {
 import { Section } from '@/components/section'
 import { SectionCard } from '@/components/section-card'
 import { SectionHeading } from '@/components/section-heading'
-import { ButtonLink } from '@/components/button'
-import { Eyebrow } from '@/components/eyebrow'
+import { EnquiryLink } from '@/components/enquiry-link'
+import type { EnquiryPreset } from '@/lib/enquiry'
 import { cn } from '@/lib/utils'
 
-export const metadata: Metadata = {
-  title: 'Pricing · Scope-to-Price Map, Not an Estimate | Djaouad Frih',
-  description:
-    'Three published tiers with the boundary of each one written down: free AI reliability audit, scoped build from $3,500, and white-label delivery capacity from $8,000 per project. Fixed price, published exclusions.',
-  alternates: { canonical: 'https://djaouad.is-a.dev/pricing' },
-  openGraph: {
-    title: 'Pricing · Djaouad Frih',
-    description:
-      'A fixed price only means something if the edge of it is written down. Three tiers, published exclusions, and a list of what this isn’t for.',
-    url: 'https://djaouad.is-a.dev/pricing',
-    type: 'website',
-  },
-}
-
-const tiers = [
+const tiers: {
+  label: string
+  title: string
+  price: string
+  priceNote: string
+  who: string
+  bullets: string[]
+  not: string
+  cta: string
+  preset: EnquiryPreset
+  featured?: boolean
+}[] = [
   {
     label: 'Entry',
     title: 'AI Reliability Audit',
@@ -46,7 +42,7 @@ const tiers = [
     ],
     not: AUDIT_OFFER.terms,
     cta: 'Request the audit',
-    href: '/contact?for=audit',
+    preset: 'audit',
     featured: false,
   },
   {
@@ -65,7 +61,7 @@ const tiers = [
     ],
     not: PRICE_ANCHOR_NOTE,
     cta: 'Scope a build',
-    href: '/contact?for=build',
+    preset: 'build',
     featured: true,
   },
   {
@@ -76,32 +72,32 @@ const tiers = [
     who: 'Software agencies and product studios with signed AI work and no one to deliver it.',
     bullets: [
       'You keep the client, the relationship and the margin',
-      'I own the build end to end, under your brand, in your repo or mine',
-      'Your name is on the proposal; my name is not in it',
+      'We own the build end to end, under your brand, in your repo or ours',
+      'Your name is on the proposal; our name is not in it',
       'Weekly delivery at your cadence',
       'Retrieval benchmarked against a goldset you approve',
       'Source and infrastructure transferred to your accounts',
     ],
     not: 'Not a sales call, and not a seat on your client-facing calls.',
     cta: 'Request a capacity conversation',
-    href: '/contact?for=agency',
+    preset: 'agency',
     featured: false,
   },
 ]
 
 const exclusions = [
-  'Model and cloud usage fees — billed by the provider, not by me',
+  'Model and cloud usage fees — billed by the provider, not by us',
   'Third-party licences (vector stores, transcription, telephony, payment providers)',
   'Ongoing maintenance after the 30-day defect window',
   'Work outside the agreed scope — quoted as a change order, never absorbed silently',
-  'A platform subscription, a per-seat charge, or any dependency on me after handover',
+  'A platform subscription, a per-seat charge, or any dependency on us after handover',
 ]
 
 const notFor = [
   'You want the cheapest credible option. There are cheaper ones; they will cost you more later.',
-  'You want a quote before anyone looks at your data. Scoping without looking is guessing, and you’d be paying for the guess.',
-  'You want an accuracy figure guaranteed in advance. I will not commit to a number I haven’t measured on your corpus.',
-  'You have no deadline and no scope yet. Come back when you do — I’d rather tell you that now than spend your time.',
+  'You want a quote before anyone looks at your data. Scoping without looking is guessing, and you\'d be paying for the guess.',
+  'You want an accuracy figure guaranteed in advance. We will not commit to a number we haven\'t measured on your corpus.',
+  'You have no deadline and no scope yet. Come back when you do — we\'d rather tell you that now than spend your time.',
 ]
 
 /** Inclusions and exclusions use different markers so the two lists never
@@ -135,19 +131,16 @@ function List({
   )
 }
 
-export default function PricingPage() {
+export function PricingSection() {
   return (
-    <main>
-      <Section className="pb-10 pt-28 sm:pt-32">
-        <Eyebrow>Pricing</Eyebrow>
-        <h1 className="mt-6 max-w-[24ch] font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-          A fixed price only means something if the edge of it is written down.
-        </h1>
-        <p className="mt-6 max-w-[var(--prose-max)] text-lg leading-relaxed text-muted-foreground">
-          Three tiers, one entry offer that costs you nothing, and a published list of what
-          each one doesn&rsquo;t include. No hourly billing, no estimate that becomes a change
-          order in week three.
-        </p>
+    <>
+      <Section id="pricing">
+        <SectionHeading
+          eyebrow="Pricing"
+          title="A fixed price only means something if the edge of it is written down."
+          description="Three tiers, one entry offer that costs you nothing, and a published list of what each one doesn't include. No hourly billing, no estimate that becomes a change order in week three."
+          size="4xl"
+        />
       </Section>
 
       {/* Tiers */}
@@ -196,13 +189,13 @@ export default function PricingPage() {
                 <List items={[t.not]} tone="exclude" />
               </div>
 
-              <ButtonLink
-                href={t.href}
+              <EnquiryLink
+                preset={t.preset}
                 variant={t.featured ? 'primary' : 'secondary'}
                 className="mt-6 w-full"
               >
                 {t.cta}
-              </ButtonLink>
+              </EnquiryLink>
             </SectionCard>
           ))}
         </div>
@@ -224,7 +217,7 @@ export default function PricingPage() {
         <SectionHeading title="Why it costs what it costs" />
         <div className="mt-6 max-w-[var(--prose-max)] space-y-5 text-base leading-relaxed text-muted-foreground">
           <p>
-            The variable is not how long I take — it&rsquo;s what breaks if I get it wrong.
+            The variable is not how long we take — it&rsquo;s what breaks if we get it wrong.
             Retrieval that quietly returns the wrong chunk, a tool call that executes an
             unvalidated argument, a handoff that arrives without the conversation attached:
             each one is cheap to build and expensive to discover in production, which is why
@@ -248,7 +241,7 @@ export default function PricingPage() {
         <SectionCard padding="md" className="mt-8">
           <List items={notFor} tone="exclude" />
           <p className="mt-6 border-t border-border pt-4 font-mono text-xs text-muted-foreground">
-            I&rsquo;d rather lose the sale here than three weeks in.
+            We&rsquo;d rather lose the sale here than three weeks in.
           </p>
         </SectionCard>
       </Section>
@@ -268,16 +261,16 @@ export default function PricingPage() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact?for=audit" size="lg">
+              <EnquiryLink preset="audit" size="lg">
                 Request the audit
-              </ButtonLink>
-              <ButtonLink href="/contact?for=agency" variant="secondary" size="lg">
+              </EnquiryLink>
+              <EnquiryLink preset="agency" variant="secondary" size="lg">
                 White-label delivery
-              </ButtonLink>
+              </EnquiryLink>
             </div>
           </div>
         </SectionCard>
       </Section>
-    </main>
+    </>
   )
 }

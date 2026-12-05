@@ -1,26 +1,11 @@
-import type { Metadata } from 'next'
 import { ArrowRight, AlertTriangle } from 'lucide-react'
 
 import { Section } from '@/components/section'
 import { SectionCard } from '@/components/section-card'
 import { SectionHeading } from '@/components/section-heading'
 import { ButtonLink } from '@/components/button'
-import { Eyebrow } from '@/components/eyebrow'
+import { EnquiryLink } from '@/components/enquiry-link'
 import { cn } from '@/lib/utils'
-
-export const metadata: Metadata = {
-  title: 'Retrieval Benchmark · 232 Queries, Goldset and Failures Published | Djaouad Frih',
-  description:
-    'A re-runnable retrieval benchmark on a 45-chunk knowledge base and 232 labelled queries, with the full threshold sweep, the failing cases, and the run command. Precision, recall, F1 and false-positive rate, published including the failures.',
-  alternates: { canonical: 'https://djaouad.is-a.dev/benchmark' },
-  openGraph: {
-    title: 'Retrieval Benchmark · Djaouad Frih',
-    description:
-      '232 labelled queries, 45 chunks, full threshold sweep, failing cases listed. Measures the retrieval policy, not the model.',
-    url: 'https://djaouad.is-a.dev/benchmark',
-    type: 'website',
-  },
-}
 
 const REPO = 'https://github.com/djoudad292/ai-virtual-receptionist'
 
@@ -43,8 +28,8 @@ const keywordSweep = [
 const failures = [
   { q: 'amex accepted?', got: '(nothing above threshold)', type: 'false-negative', note: 'Terse, all-lowercase, zero stopwords. A real visitor types exactly this.' },
   { q: 'What kinds of dental work do you do?', got: '(nothing above threshold)', type: 'false-negative', note: 'The broadest question in the set, and the one the corpus answers most directly. The embedder has no concept dimension for it.' },
-  { q: 'Do you treat pets?', got: 'faq-services, faq-whitening, faq-privacy', type: 'false-positive', note: 'Tokens “you”, “treat” overlap with service language. Answering this is a confident wrong answer.' },
-  { q: 'Do you take passport photos here?', got: 'faq-cosmetic, faq-whitening, faq-privacy', type: 'false-positive', note: '“photos” matches the cosmetic consultation’s photography. Single-token collision.' },
+  { q: 'Do you treat pets?', got: 'faq-services, faq-whitening, faq-privacy', type: 'false-positive', note: 'Tokens "you", "treat" overlap with service language. Answering this is a confident wrong answer.' },
+  { q: 'Do you take passport photos here?', got: 'faq-cosmetic, faq-whitening, faq-privacy', type: 'false-positive', note: '"photos" matches the cosmetic consultation\'s photography. Single-token collision.' },
   { q: 'Can you sponsor a visa for your dental assistants?', got: 'faq-insurance', type: 'false-positive', note: 'Out-of-domain request answered from insurance vocabulary.' },
   { q: 'How much does it cost to ship a replacement night guard to Brazil?', got: 'faq-nightguard, faq-insurance, faq-mouthguard', type: 'false-positive', note: 'Contains a genuine domain noun inside an out-of-domain request. The hardest class of false positive.' },
 ]
@@ -56,7 +41,7 @@ const limits = [
   },
   {
     t: 'Retrieval, not answer quality',
-    b: 'A question counts as answered when a gold chunk surfaces. Nothing here scores whether the written answer is correct, whether the citations support it, or how well an agent chooses between tools. Those are separate measurements and I do not claim them here.',
+    b: 'A question counts as answered when a gold chunk surfaces. Nothing here scores whether the written answer is correct, whether the citations support it, or how well an agent chooses between tools. Those are separate measurements and we do not claim them here.',
   },
   {
     t: 'Synthetic queries, not visitor logs',
@@ -64,7 +49,7 @@ const limits = [
   },
   {
     t: 'One knowledge base',
-    b: '45 chunks from a single dental clinic. Every figure here is n=1 corpus. A CTO’s fair follow-up is whether this generalises across domains and corpus sizes, and the honest answer is that this benchmark cannot answer it.',
+    b: '45 chunks from a single dental clinic. Every figure here is n=1 corpus. A CTO\'s fair follow-up is whether this generalises across domains and corpus sizes, and the honest answer is that this benchmark cannot answer it.',
   },
 ]
 
@@ -128,19 +113,16 @@ function Td({
   )
 }
 
-export default function BenchmarkPage() {
+export function BenchmarkSection() {
   return (
-    <main>
-      <Section className="pb-10 pt-28 sm:pt-32">
-        <Eyebrow>Public benchmark · Re-runnable</Eyebrow>
-        <h1 className="mt-6 max-w-[26ch] font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-          Here is the retrieval benchmark. Including the part where it fails.
-        </h1>
-        <p className="mt-6 max-w-[var(--prose-max)] text-lg leading-relaxed text-muted-foreground">
-          A retrieval system that answers everything, wrongly, is worse than one that knows
-          what it doesn&rsquo;t cover. So this page publishes the false-positive rate and the
-          failing queries alongside the headline score, not after it.
-        </p>
+    <>
+      <Section id="benchmark">
+        <SectionHeading
+          eyebrow="Public benchmark · Re-runnable"
+          title="Here is the retrieval benchmark. Including the part where it fails."
+          description="A retrieval system that answers everything, wrongly, is worse than one that knows what it doesn't know. So this page publishes the false-positive rate and the failing queries alongside the headline score, not after it."
+          size="4xl"
+        />
 
         <div className="mt-8 flex flex-wrap gap-2">
           {[
@@ -200,7 +182,7 @@ export default function BenchmarkPage() {
           </pre>
         </div>
         <p className="mt-4 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground">
-          The run is hermetic, so you get the same numbers I get. It exits non-zero if F1 drops
+          The run is hermetic, so you get the same numbers we get. It exits non-zero if F1 drops
           below the floor, and it runs on every push in CI — so it is a regression guard, not a
           number in a file.
         </p>
@@ -406,15 +388,15 @@ export default function BenchmarkPage() {
           ))}
         </div>
         <p className="mt-6 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground">
-          Every one of those limits is also something I measure when I audit someone
+          Every one of those limits is also something we measure when we audit someone
           else&rsquo;s system — which is what the{' '}
           <a
-            href="/ai-reliability-audit"
+            href="#audit"
             className="text-primary underline-offset-4 hover:underline"
           >
             free reliability audit
           </a>{' '}
-          produces, on your documents rather than mine.
+          produces, on your documents rather than ours.
         </p>
       </Section>
 
@@ -422,23 +404,23 @@ export default function BenchmarkPage() {
       <Section>
         <SectionCard padding="lg">
           <h2 className="font-display text-2xl tracking-tight sm:text-3xl">
-            Run it and check my work.
+            Run it and check our work.
           </h2>
           <p className="mt-3 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Clone the repo, run one command, and you get the same table. If my numbers here
-            don&rsquo;t match yours, that&rsquo;s a finding worth telling me about.
+            Clone the repo, run one command, and you get the same table. If our numbers here
+            don&rsquo;t match yours, that&rsquo;s a finding worth telling us about.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/contact?for=build" size="lg">
+            <EnquiryLink preset="build" size="lg">
               Discuss a build
               <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
-            <ButtonLink href="/work" variant="secondary" size="lg">
+            </EnquiryLink>
+            <ButtonLink href="#work" variant="secondary" size="lg">
               See the case studies
             </ButtonLink>
           </div>
         </SectionCard>
       </Section>
-    </main>
+    </>
   )
 }

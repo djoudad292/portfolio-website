@@ -3,35 +3,68 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { ArrowRight, Menu, X } from 'lucide-react'
 
 import { CommandPalette } from '@/components/command-palette'
 import { buttonClass } from '@/components/button'
 import { cn } from '@/lib/utils'
+import { AGENCY_NAME } from '@/lib/positioning'
 
 /**
  * Primary navigation.
  *
- * The previous version listed two links ("Work", "Free Audit") while the site
- * shipped six routes, so Pricing, Benchmark and Work were reachable only by
- * scrolling the homepage or from a footer that did not exist. Every route is
- * now in the nav, with the current one marked via aria-current.
+ * The site is one page, so every item is an anchor into it rather than a route.
+ * The active item is derived from scroll position (a scroll-spy) because
+ * `usePathname` cannot distinguish sections of the same document.
  */
 const NAV = [
-  { href: '/work', label: 'Work' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/benchmark', label: 'Benchmark' },
-  { href: '/ai-reliability-audit', label: 'Free audit' },
+  { href: '#work', label: 'Work' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#benchmark', label: 'Benchmark' },
+  { href: '#audit', label: 'Free audit' },
 ] as const
 
 export function Navbar() {
-  const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState<string | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Scroll-spy. Picks the section whose top has most recently passed a line
+  // just under the fixed header, so the highlighted item matches what is on
+  // screen rather than what was clicked last.
+  //
+  // Sections are read from the document in document order, not from NAV: the
+  // nav lists Work before Pricing, but the page renders Benchmark before
+  // Pricing. Iterating NAV would mark the last match in *nav* order and
+  // highlight the wrong item.
+  useEffect(() => {
+    const labels = new Map(NAV.map((item) => [item.href.slice(1), item.href]))
+    const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')].filter(
+      (element) => labels.has(element.id),
+    )
+
+    if (sections.length === 0) return
+
+    const onScroll = () => {
+      const line = 96
+      let current: string | null = null
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) {
+          current = labels.get(section.id) ?? null
+        } else {
+          break
+        }
+      }
+      setActive(current)
+    }
+
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -50,9 +83,6 @@ export function Navbar() {
     }
   }, [open])
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`)
-
   return (
     <header
       className={cn(
@@ -67,7 +97,7 @@ export function Navbar() {
           href="/"
           onClick={() => setOpen(false)}
           className="flex shrink-0 items-center gap-2.5"
-          aria-label="Djaouad Frih — home"
+          aria-label={`${AGENCY_NAME} — home`}
         >
           <Image
             src="/djaouad-logo-trimmed.png"
@@ -78,7 +108,7 @@ export function Navbar() {
             priority
           />
           <span className="hidden font-display text-xl tracking-tight sm:inline">
-            Djaouad Frih<span className="text-primary">.</span>
+            {AGENCY_NAME}
           </span>
         </Link>
 
@@ -87,10 +117,10 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              aria-current={isActive(link.href) ? 'page' : undefined}
+              aria-current={active === link.href ? 'true' : undefined}
               className={cn(
                 'rounded-md px-3 py-2 text-sm transition-colors',
-                isActive(link.href)
+                active === link.href
                   ? 'text-foreground'
                   : 'text-muted-foreground hover:text-foreground',
               )}
@@ -103,11 +133,11 @@ export function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <CommandPalette />
           <Link
-            href="/contact"
-            aria-current={isActive('/contact') ? 'page' : undefined}
+            href="#contact"
+            aria-current={active === '#contact' ? 'true' : undefined}
             className={cn(
               buttonClass({ size: 'sm' }),
-              isActive('/contact') && 'ring-2 ring-primary/40 ring-offset-2 ring-offset-background',
+              active === '#contact' && 'ring-2 ring-primary/40 ring-offset-2 ring-offset-background',
             )}
           >
             Start a project
@@ -147,10 +177,10 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    aria-current={isActive(link.href) ? 'page' : undefined}
+                    aria-current={active === link.href ? 'true' : undefined}
                     className={cn(
                       'flex min-h-12 items-center rounded-md px-3 text-base transition-colors',
-                      isActive(link.href)
+                      active === link.href
                         ? 'bg-secondary text-foreground'
                         : 'text-muted-foreground hover:bg-accent hover:text-foreground',
                     )}
@@ -163,9 +193,9 @@ export function Navbar() {
 
             <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
               <Link
-                href="/contact"
+                href="#contact"
                 onClick={() => setOpen(false)}
-                aria-current={isActive('/contact') ? 'page' : undefined}
+                aria-current={active === '#contact' ? 'true' : undefined}
                 className={buttonClass({ size: 'md', className: 'w-full' })}
               >
                 Start a project
@@ -179,7 +209,7 @@ export function Navbar() {
                 }}
                 className="min-h-11 w-full rounded-md px-3 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                Ask about my work, pricing, availability…
+                Ask about our work, pricing, availability…
               </button>
             </div>
           </div>

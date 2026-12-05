@@ -2,14 +2,14 @@ import Link from 'next/link'
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
 
 import { email, whatsappUrl } from '@/lib/socials'
-import { PRICE_ANCHOR, TIMEZONE_CLAIM } from '@/lib/positioning'
+import { PRICE_ANCHOR, TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE } from '@/lib/positioning'
 
 const NAV = [
-  { href: '/work', label: 'Work' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/benchmark', label: 'Benchmark' },
-  { href: '/ai-reliability-audit', label: 'Free audit' },
-  { href: '/contact', label: 'Contact' },
+  { href: '#work', label: 'Work' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#benchmark', label: 'Benchmark' },
+  { href: '#audit', label: 'Free audit' },
+  { href: '#contact', label: 'Contact' },
 ] as const
 
 /**
@@ -27,11 +27,10 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
           <div>
             <p className="font-display text-2xl tracking-tight">
-              Djaouad Frih<span className="text-primary">.</span>
+              {AGENCY_NAME}
             </p>
             <p className="mt-3 max-w-[36ch] text-sm leading-relaxed text-muted-foreground">
-              Retrieval layers and agent loops scored against your own documents,
-              with the failures published alongside the scores. {PRICE_ANCHOR}.
+              {AGENCY_TAGLINE}. {PRICE_ANCHOR}.
             </p>
             <p className="mt-4 font-mono text-xs text-muted-foreground">
               {TIMEZONE_CLAIM}
@@ -90,7 +89,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary"
                 >
                   <Linkedin className="size-3.5" aria-hidden />
-                  LinkedIn
+                  LinkedIn (Owner)
                   <ArrowUpRight className="size-3 opacity-50" aria-hidden />
                 </a>
               </li>
@@ -111,7 +110,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Djaouad Frih
+            © {new Date().getFullYear()} {AGENCY_NAME}
           </p>
           <p className="font-mono text-xs text-muted-foreground">
             Built with Next.js · every claim on this site links to something you can open

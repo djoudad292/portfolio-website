@@ -2,32 +2,20 @@ import type { MetadataRoute } from "next";
 
 const BASE = "https://djaouad.is-a.dev";
 
-// NOTE: /stats is intentionally excluded. It is a private admin page gated by
-// ?k=STATS_KEY that renders a fake "404" on a bad key and sets robots noindex.
-// Listing it here would advertise the admin URL to crawlers and contradict the
-// noindex directive.
-
+/**
+ * The site is a single page, so the sitemap has a single entry.
+ *
+ * The five content routes (work, pricing, benchmark, audit, contact) were
+ * merged into `/` as anchored sections. Keeping them here would advertise URLs
+ * that now return 404.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const pages = [
-    "",
-    "/benchmark",
-    "/work",
-    "/ai-reliability-audit",
-    "/pricing",
-    "/contact",
+  return [
+    {
+      url: `${BASE}/`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1,
+    },
   ];
-  return pages.map((p) => ({
-    url: `${BASE}${p}`,
-    lastModified: now,
-    changeFrequency: p === "" ? "weekly" : "monthly",
-    priority:
-      p === ""
-        ? 1
-        : p === "/benchmark" || p === "/work"
-          ? 0.9
-          : p === "/ai-reliability-audit" || p === "/pricing"
-            ? 0.9
-            : 0.7,
-  }));
 }

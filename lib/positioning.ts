@@ -50,7 +50,7 @@ export const AUDIT_OFFER = {
   price: "Free",
   duration: "one week, target",
   durationDetail:
-    "Turnaround is a target, not a guarantee — it depends on how much of your corpus I have to turn into a goldset. A short FAQ and a 400-page knowledge base are different jobs, and I would rather say that up front than promise a day count I can't keep.",
+    "Turnaround is a target, not a guarantee — it depends on how much of your corpus we have to turn into a goldset. A short FAQ and a 400-page knowledge base are different jobs, and we would rather say that up front than promise a day count we can't keep.",
   summary:
     "Retrieval and authorization audit on your own documents. Precision/recall/F1 against a goldset built from your corpus, refusal rate on out-of-scope questions, citation correctness, p50/p95 latency and token cost, and a server-side authorization review.",
   terms:
@@ -73,3 +73,9 @@ export const TIMEZONE_CLAIM = "Remote · UTC+1. US-East overlap: 8–11 AM ET / 
 // imports it.
 export const BOOKING_URL =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1-n7EF-5CUR8I8eEuE6pebfNUKrKUrpWYc5dvXsj37YZL2EOFZeLSpCN9zRfXz20tZZcfyA2UJ"
+
+// Agency branding
+export const AGENCY_NAME = "Djaouad Tech & Solution Technology"
+export const AGENCY_TAGLINE = "Measured AI Systems & Full-Stack Engineering — Fixed Price"
+export const AGENCY_DESCRIPTION =
+  "We build retrieval layers, agent loops, and full-stack web/mobile products that run on your existing infrastructure — scored against your own documents before a single prompt is written. Fixed price. Source handed over."

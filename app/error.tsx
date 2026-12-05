@@ -54,10 +54,10 @@ export default function Error({
         </button>
       </div>
       <Link
-        href="/work"
+        href="/"
         className="mt-6 font-mono text-xs text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
       >
-        Or see what I&rsquo;ve built →
+        Or go back to the homepage &rarr;
       </Link>
     </main>
   )

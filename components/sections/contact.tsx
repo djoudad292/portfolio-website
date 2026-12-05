@@ -10,7 +10,8 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Section } from '@/components/section'
 import { SectionCard } from '@/components/section-card'
-import { Eyebrow } from '@/components/eyebrow'
+import { SectionHeading } from '@/components/section-heading'
+import { ENQUIRY_EVENT, ENQUIRY_PRESETS, type EnquiryPreset } from '@/lib/enquiry'
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -52,21 +53,27 @@ const emptyForm = {
  * silently "succeeded" and opened a blank email. Native validation is now left
  * on, and every status change is announced through a live region.
  */
-export default function ContactPage() {
+export function ContactSection() {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [form, setForm] = useState(emptyForm)
 
-  // ?for=audit / ?for=build / ?for=agency preselect the enquiry type.
+  // Two ways in, same effect:
+  //   /?for=audit  — an externally shared deep link, read once on mount.
+  //   EnquiryLink  — a CTA on this same page, dispatched as a DOM event since
+  //                  there is no navigation to remount us.
   useEffect(() => {
-    const preset = new URLSearchParams(window.location.search).get('for')
-    const map: Record<string, string> = {
-      audit: 'Free reliability audit',
-      build: 'Scoped build',
-      agency: 'White-label delivery',
+    const apply = (preset: string) => {
+      if (preset in ENQUIRY_PRESETS) {
+        setForm((f) => ({ ...f, enquiryType: ENQUIRY_PRESETS[preset as EnquiryPreset] }))
+      }
     }
-    if (preset && map[preset]) {
-      setForm((f) => ({ ...f, enquiryType: map[preset] }))
-    }
+
+    const fromUrl = new URLSearchParams(window.location.search).get('for')
+    if (fromUrl) apply(fromUrl)
+
+    const onPrefill = (event: Event) => apply((event as CustomEvent<string>).detail)
+    window.addEventListener(ENQUIRY_EVENT, onPrefill)
+    return () => window.removeEventListener(ENQUIRY_EVENT, onPrefill)
   }, [])
 
   const update = (field: keyof typeof emptyForm, value: string) =>
@@ -121,7 +128,7 @@ export default function ContactPage() {
       external: true,
     },
     {
-      label: 'LinkedIn',
+      label: 'LinkedIn (Owner)',
       value: 'djaouad-frih',
       href: 'https://www.linkedin.com/in/djaouad-frih',
       icon: Linkedin,
@@ -130,16 +137,14 @@ export default function ContactPage() {
   ]
 
   return (
-    <main>
-      <Section className="pb-10 pt-28 sm:pt-32">
-        <Eyebrow>Contact</Eyebrow>
-        <h1 className="mt-6 max-w-[22ch] font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-          Start a project
-        </h1>
-        <p className="mt-6 max-w-[var(--prose-max)] text-lg leading-relaxed text-muted-foreground">
-          Tell me what you&rsquo;re building. I read every brief and reply with a plan, or
-          honest questions if the scope needs clarifying.
-        </p>
+    <>
+      <Section id="contact">
+        <SectionHeading
+          eyebrow="Contact"
+          title="Start a project"
+          description="Tell us what you're building. We read every brief and reply with a plan, or honest questions if the scope needs clarifying."
+          size="4xl"
+        />
       </Section>
 
       <Section className="pt-4 sm:pt-6">
@@ -368,7 +373,7 @@ export default function ContactPage() {
               </h2>
               <ol className="mt-4 space-y-3">
                 {[
-                  'I read the brief myself — no SDR, no sequence.',
+                  'We read the brief ourselves — no SDR, no sequence.',
                   'You get a reply within one business day.',
                   'If it fits, the free audit starts from your documents.',
                 ].map((step, i) => (
@@ -385,6 +390,6 @@ export default function ContactPage() {
           </aside>
         </div>
       </Section>
-    </main>
+    </>
   )
 }

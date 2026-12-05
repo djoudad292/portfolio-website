@@ -1,68 +1,27 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Download, Github } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
-import { LeadCapture } from '@/components/lead-capture'
 import { Section } from '@/components/section'
 import { SectionCard } from '@/components/section-card'
 import { SectionHeading } from '@/components/section-heading'
-import { ButtonLink, ChipLink } from '@/components/button'
+import { ButtonLink } from '@/components/button'
 import { Eyebrow } from '@/components/eyebrow'
 
-import { AUDIT_OFFER, PRICE_ANCHOR, TIMEZONE_CLAIM } from '@/lib/positioning'
+import { AboutSection } from '@/components/sections/about'
+import { AuditSection } from '@/components/sections/audit'
+import { BenchmarkSection } from '@/components/sections/benchmark'
+import { ContactSection } from '@/components/sections/contact'
+import { PricingSection } from '@/components/sections/pricing'
+import { WorkSection } from '@/components/sections/work'
+
+import { AUDIT_OFFER, PRICE_ANCHOR, TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE } from '@/lib/positioning'
 
 export const metadata: Metadata = {
-  title: 'Djaouad Frih — Measured AI Systems, Fixed Price',
+  title: `${AGENCY_NAME} | ${AGENCY_TAGLINE}`,
   description:
-    'I build retrieval layers and agent loops that run on your existing Postgres estate and monolith, scored against your own documents before a single prompt is written. Fixed price. Full builds start at $3,500.',
+    'We build retrieval layers and agent loops that run on your existing Postgres estate and monolith, scored against your own documents before a single prompt is written. Fixed price. Full builds start at $3,500.',
   alternates: { canonical: 'https://djaouad.is-a.dev' },
 }
-
-const work = [
-  {
-    name: 'AI Receptionist',
-    desc: 'Answers questions, books appointments and captures leads from your own documents.',
-    outcome: 'In production since August 2026',
-    url: 'https://chat.djaouad.is-a.dev',
-    repo: 'https://github.com/djoudad292/ai-virtual-receptionist',
-    apk: 'https://github.com/djoudad292/ai-virtual-receptionist/releases/download/latest-apk-receptionist/ai-receptionist.apk',
-    limit: 'Single-tenant, single-language',
-  },
-  {
-    name: 'Support Agent',
-    desc: 'Handles tier-one support, checks orders, creates tickets, escalates with the full conversation attached.',
-    outcome: '~92% of questions handled by AI',
-    url: 'https://customer.djaouad.is-a.dev',
-    repo: 'https://github.com/djoudad292/ai-customer-support-agent',
-    apk: 'https://github.com/djoudad292/ai-customer-support-agent/releases/download/latest-apk/ai-customer-support.apk',
-    limit: 'No published retrieval benchmark',
-  },
-  {
-    name: 'WhatsApp CRM / ERP',
-    desc: 'Reads WhatsApp messages, checks real stock and creates orders behind human approval gates.',
-    outcome: 'Every write is human-approved',
-    url: 'https://crm.djaouad.is-a.dev/try',
-    repo: 'https://github.com/djoudad292/ai-whatsapp-crm-erp',
-    limit: 'Human approval on every write',
-  },
-  {
-    name: 'Smart PDF Workspace',
-    desc: 'Ask your contracts, invoices and PDFs. Answers with sources and the retrieval mode used.',
-    outcome: 'Every answer cites its passage',
-    url: 'https://docs.djaouad.is-a.dev',
-    repo: 'https://github.com/djoudad292/smart-pdf-workspace',
-    apk: 'https://github.com/djoudad292/smart-pdf-workspace/releases/download/latest-apk-pdf/smart-pdf.apk',
-    limit: 'Text layer only — no OCR',
-  },
-  {
-    name: 'HireMe MCP Server',
-    desc: 'Exposes profile, projects and pricing so AI assistants can vet the work and file a brief.',
-    outcome: 'Read tools plus one gated write',
-    url: 'https://mcp.djaouad.is-a.dev/mcp',
-    repo: 'https://github.com/djoudad292/hireme-mcp',
-    limit: 'Protocol tooling, not a client system',
-  },
-]
 
 const process = [
   {
@@ -83,12 +42,19 @@ const process = [
 ]
 
 const dontDo = [
-  "I'm not a full-service digital agency.",
-  "I don't take work where I'm the cheapest credible option.",
-  "I don't start engagements without written scope and acceptance criteria.",
-  "I'll tell you if your project is a SaaS subscription rather than a build.",
+  "We're not a full-service digital agency.",
+  "We don't take work where we're the cheapest credible option.",
+  "We don't start engagements without written scope and acceptance criteria.",
+  "We'll tell you if your project is a SaaS subscription rather than a build.",
 ]
 
+/**
+ * The whole site. One document, no sub-routes.
+ *
+ * Order follows how a buyer actually decides: what this is, proof it has been
+ * done, proof it is measured, the low-risk way in, how the work runs, what it
+ * costs, what is out of scope, then the form.
+ */
 export default function Home() {
   return (
     <main>
@@ -96,20 +62,20 @@ export default function Home() {
       <Section className="pb-12 pt-28 sm:pb-16 sm:pt-32 lg:pt-36">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-14">
           <div className="min-w-0">
-            <Eyebrow>Measured AI systems · Fixed price</Eyebrow>
+            <Eyebrow>Measured AI systems · Full-stack engineering · Fixed price</Eyebrow>
 
             <h1 className="mt-6 font-display text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
-              Your AI support agent should be measured before you trust it. I build it that way.
+              Your AI support agent should be measured before you trust it. We build it that way.
             </h1>
 
             <p className="mt-6 max-w-[var(--prose-max)] text-lg leading-relaxed text-muted-foreground">
-              I build retrieval layers and agent loops that run on your existing Postgres
+              We build retrieval layers and agent loops that run on your existing Postgres
               estate and monolith, scored against your own documents before a single prompt
               is written. Fixed price. {PRICE_ANCHOR}.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/ai-reliability-audit" size="lg">
+              <ButtonLink href="#audit" size="lg">
                 Get the free reliability audit
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
@@ -119,7 +85,7 @@ export default function Home() {
                 variant="secondary"
                 size="lg"
               >
-                LinkedIn profile
+                LinkedIn (Owner)
                 <ArrowUpRight className="size-4" aria-hidden />
               </ButtonLink>
             </div>
@@ -176,63 +142,20 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* ---------------------------------------------------------------- Work */}
-      <Section>
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Systems I built and operate"
-          description="Every demo below is a live production deployment, not a mockup. Each one is measured against real documents, with the failures published."
-        />
+      {/* ---------------------------------------------------------------- Who this is */}
+      <AboutSection />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
-          {work.map((w) => (
-            <SectionCard key={w.name} interactive className="flex flex-col">
-              <div className="flex flex-1 flex-col">
-                <a
-                  href={w.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-display text-xl tracking-tight transition-colors hover:text-primary"
-                >
-                  {w.name}
-                </a>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {w.desc}
-                </p>
-                <p className="mt-4 font-mono text-xs text-primary">{w.outcome}</p>
-                <p className="mt-1 font-mono text-xs text-muted-foreground">{w.limit}</p>
-              </div>
+      {/* ------------------------------------------------- Proof: what exists */}
+      <WorkSection />
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                <ChipLink href={w.url}>
-                  <ArrowUpRight className="size-3.5" aria-hidden />
-                  Live
-                </ChipLink>
-                <ChipLink href={w.repo}>
-                  <Github className="size-3.5" aria-hidden />
-                  Code
-                </ChipLink>
-                {w.apk && (
-                  <ChipLink href={w.apk}>
-                    <Download className="size-3.5" aria-hidden />
-                    Android
-                  </ChipLink>
-                )}
-              </div>
-            </SectionCard>
-          ))}
-        </div>
+      {/* ------------------------------------------- Proof: that it is measured */}
+      <BenchmarkSection />
 
-        <div className="mt-8">
-          <ButtonLink href="/work" variant="ghost" size="sm">
-            All case studies
-            <ArrowRight className="size-4" aria-hidden />
-          </ButtonLink>
-        </div>
-      </Section>
+      {/* ------------------------------------------------ Low-risk way in */}
+      <AuditSection />
 
-      {/* ------------------------------------------------------------- Process */}
-      <Section>
+      {/* ------------------------------------------------------ How it works */}
+      <Section id="process">
         <SectionHeading eyebrow="How it works" title="Three steps, no discovery theatre" />
 
         <ol className="mt-10 grid gap-4 sm:grid-cols-3 lg:mt-12">
@@ -250,13 +173,16 @@ export default function Home() {
         </ol>
       </Section>
 
-      {/* --------------------------------------------------------- What I don't */}
-      <Section>
+      {/* -------------------------------------------------------- What it costs */}
+      <PricingSection />
+
+      {/* --------------------------------------------------- Scope discipline */}
+      <Section id="scope">
         <SectionCard padding="lg">
           <SectionHeading
             as="h2"
             eyebrow="Scope discipline"
-            title="What I don't do"
+            title="What we don't do"
             size="2xl"
           />
           <ul className="mt-6 space-y-3">
@@ -272,56 +198,8 @@ export default function Home() {
         </SectionCard>
       </Section>
 
-      {/* -------------------------------------------------------- Lead capture */}
-      <LeadCapture />
-
-      {/* ------------------------------------------------------------- Closing */}
-      <Section>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div>
-            <Eyebrow rule>Start here</Eyebrow>
-            <h2 className="mt-5 max-w-[24ch] font-display text-3xl tracking-tight sm:text-4xl">
-              Start with the audit, not with a sales call.
-            </h2>
-            <p className="mt-4 max-w-[var(--prose-max)] text-base leading-relaxed text-muted-foreground">
-              If your AI system is answering before it&rsquo;s measured, it&rsquo;s answering
-              from a guess. The free reliability audit is {AUDIT_OFFER.duration}, scored
-              against your own documents, and you keep the report either way — including the
-              line that says you don&rsquo;t need AI here yet.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
-            <ButtonLink href="/contact?for=audit" size="lg">
-              Start the audit
-              <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
-            <ButtonLink href="/pricing" variant="secondary" size="lg">
-              See the price map
-            </ButtonLink>
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-display text-lg tracking-tight">
-              Djaouad Frih<span className="text-primary">.</span>
-            </p>
-            <a
-              href="mailto:contact@djaouad.is-a.dev"
-              className="font-mono text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
-            >
-              contact@djaouad.is-a.dev
-            </a>
-          </div>
-          <Link
-            href="/benchmark"
-            className="font-mono text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
-          >
-            See the retrieval benchmark, including where it fails →
-          </Link>
-        </div>
-      </Section>
+      {/* ------------------------------------------------------------ The form */}
+      <ContactSection />
     </main>
   )
 }

@@ -9,6 +9,9 @@ import { ButtonLink } from '@/components/button'
  * styles, which reads as a different website inside this one. This mirrors
  * `error.tsx` so the last reachable surface uses the same type scale, eyebrow
  * and button as every other page.
+ *
+ * The site is one page, so there are no section links to offer here — only a
+ * way back to the top.
  */
 export default function NotFound() {
   return (
@@ -18,30 +21,24 @@ export default function NotFound() {
         That page isn&rsquo;t here.
       </h1>
       <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
-        The link may be out of date, or the page moved. Everything published here is
-        reachable from one of these.
+        This site is a single page, so there is nothing else to load. Everything I publish
+        is on it.
       </p>
 
-      <nav aria-label="Main pages" className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href="/work" variant="primary">
-          Work
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href="/" variant="primary">
+          Back to the top
         </ButtonLink>
-        <ButtonLink href="/pricing" variant="secondary">
-          Pricing
+        <ButtonLink href="/#contact" variant="secondary">
+          Start a project
         </ButtonLink>
-        <ButtonLink href="/benchmark" variant="secondary">
-          Benchmark
-        </ButtonLink>
-        <ButtonLink href="/ai-reliability-audit" variant="secondary">
-          Free audit
-        </ButtonLink>
-      </nav>
+      </div>
 
       <Link
         href="/"
         className="mt-6 font-mono text-xs text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
       >
-        Or go back to the homepage &rarr;
+        Or email contact@djaouad.is-a.dev &rarr;
       </Link>
     </main>
   )

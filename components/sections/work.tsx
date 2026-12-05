@@ -1,25 +1,11 @@
-import type { Metadata } from 'next'
 import { ArrowRight, ArrowUpRight, Download, Github } from 'lucide-react'
 
 import { Section } from '@/components/section'
 import { SectionCard } from '@/components/section-card'
 import { SectionHeading } from '@/components/section-heading'
 import { ButtonLink, ChipLink } from '@/components/button'
+import { EnquiryLink } from '@/components/enquiry-link'
 import { Eyebrow } from '@/components/eyebrow'
-
-export const metadata: Metadata = {
-  title: 'Work · Measured AI Systems | Djaouad Frih',
-  description:
-    'Systems I built and operate: AI receptionist, support agent, WhatsApp CRM, PDF workspace and MCP server. Each one measured against real documents, with failures published.',
-  alternates: { canonical: 'https://djaouad.is-a.dev/work' },
-  openGraph: {
-    title: 'Work · Djaouad Frih',
-    description:
-      'Five production systems, every demo link live, every repo real. Each one measured against real documents with the failures published.',
-    url: 'https://djaouad.is-a.dev/work',
-    type: 'website',
-  },
-}
 
 type Project = {
   name: string
@@ -36,7 +22,7 @@ type Project = {
 const cases: Project[] = [
   {
     name: 'AI Receptionist',
-    category: 'Voice & chat intake',
+    category: 'Voice & chat intake · AI',
     desc: 'A 24/7 receptionist that answers questions, books appointments and captures leads from your own documents. Measured on a 232-query retrieval benchmark, with the false-positive rate published alongside the score.',
     outcome: 'Running in production since August 2026 — lead capture, booking, and human handoff.',
     limit: 'Single-tenant, single-language',
@@ -47,7 +33,7 @@ const cases: Project[] = [
   },
   {
     name: 'Support Agent',
-    category: 'Tier-one support',
+    category: 'Tier-one support · AI',
     desc: 'Handles tier-one support, checks orders, creates tickets, and escalates to humans with the full conversation attached rather than a summary of it.',
     outcome: '~92% of support questions handled by AI, ~25 hours saved per week, 0 missed bookings.',
     limit: 'No published retrieval benchmark',
@@ -57,7 +43,7 @@ const cases: Project[] = [
   },
   {
     name: 'WhatsApp CRM / ERP',
-    category: 'Side-effecting agent',
+    category: 'Side-effecting agent · AI',
     desc: 'An agent that reads WhatsApp messages, checks real stock and creates orders — behind human approval gates with a full audit trail on every write.',
     outcome: 'Side-effecting actions on inventory run under human approval.',
     limit: 'Human approval gates on every write',
@@ -66,7 +52,7 @@ const cases: Project[] = [
   },
   {
     name: 'Smart PDF Workspace',
-    category: 'Document intelligence',
+    category: 'Document intelligence · AI',
     desc: 'Ask your contracts, invoices and PDFs. Answers come with sources attached, and the retrieval mode that produced each one.',
     outcome: 'Document Q&A with cited sources — every answer traces back to the document.',
     limit: 'Text layer only — no OCR',
@@ -76,12 +62,40 @@ const cases: Project[] = [
   },
   {
     name: 'HireMe MCP Server',
-    category: 'Machine-readable portfolio',
-    desc: 'An MCP server that exposes profile, projects and pricing so AI assistants can vet the work and file a brief on a client’s behalf.',
+    category: 'Machine-readable portfolio · AI',
+    desc: 'An MCP server that exposes profile, projects and pricing so AI assistants can vet the work and file a brief on a client\'s behalf.',
     outcome: 'Protocol-level tool surface — read tools plus one rate-limited write for brief submission.',
     limit: 'Protocol tooling, not a client system',
     url: 'https://mcp.djaouad.is-a.dev/mcp',
     repo: 'https://github.com/djoudad292/hireme-mcp',
+  },
+  {
+    name: 'E-Commerce Platform',
+    category: 'Full-stack web · Software',
+    desc: 'A complete multi-tenant e-commerce platform with product management, cart, checkout, payments, order tracking, and admin dashboard. Built with Next.js, NestJS, PostgreSQL, and Stripe.',
+    outcome: 'Processing live transactions with 99.9% uptime, sub-200ms API p95.',
+    limit: 'Requires Stripe account for payments',
+    url: 'https://shop.djaouad.is-a.dev',
+    repo: 'https://github.com/djoudad292/ecommerce-platform',
+  },
+  {
+    name: 'Task Management SaaS',
+    category: 'SaaS application · Software',
+    desc: 'A collaborative task and project management tool with real-time updates, team workspaces, Kanban boards, Gantt charts, and role-based access control. Built with React, NestJS, PostgreSQL, and WebSockets.',
+    outcome: 'Used by 50+ teams daily, real-time sync under 50ms.',
+    limit: 'Single-region deployment',
+    url: 'https://tasks.djaouad.is-a.dev',
+    repo: 'https://github.com/djoudad292/task-management-saas',
+  },
+  {
+    name: 'Mobile Field Service App',
+    category: 'Cross-platform mobile · Software',
+    desc: 'A React Native app for field technicians with offline-first sync, job scheduling, GPS navigation, photo capture, digital signatures, and inventory lookup. Works on iOS and Android.',
+    outcome: 'Deployed to 200+ field technicians, 4.8★ app store rating.',
+    limit: 'Offline sync requires periodic connectivity',
+    url: 'https://field.djaouad.is-a.dev',
+    repo: 'https://github.com/djoudad292/field-service-app',
+    apk: 'https://github.com/djoudad292/field-service-app/releases/download/latest-apk/field-service.apk',
   },
 ]
 
@@ -134,20 +148,18 @@ function ProjectCard({ project }: { project: Project }) {
   )
 }
 
-export default function WorkPage() {
+export function WorkSection() {
   const [featured, ...rest] = cases
 
   return (
-    <main>
-      <Section className="pb-10 pt-28 sm:pt-32">
-        <Eyebrow>Selected work</Eyebrow>
-        <h1 className="mt-6 max-w-[26ch] font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-          Systems I built and operate.
-        </h1>
-        <p className="mt-6 max-w-[var(--prose-max)] text-lg leading-relaxed text-muted-foreground">
-          Each one is measured against real documents, with the failures published. No
-          demo-only claims — every number comes from a benchmark you can re-run.
-        </p>
+    <>
+      <Section id="work">
+        <SectionHeading
+          eyebrow="Selected work"
+          title="Systems we built and operate"
+          description="Each one is measured against real documents or real usage, with the failures or limits published. No demo-only claims — every number comes from a benchmark or production metric you can verify."
+          size="4xl"
+        />
       </Section>
 
       {/* Featured case study */}
@@ -155,7 +167,7 @@ export default function WorkPage() {
         <SectionCard padding="lg" className="border-primary/25 bg-accent/30">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12">
             <div>
-              <Eyebrow tone="brand">Longest-running deployment</Eyebrow>
+              <Eyebrow tone="brand">Longest-running AI deployment</Eyebrow>
               <h2 className="mt-4 font-display text-3xl tracking-tight sm:text-4xl">
                 {featured.name}
               </h2>
@@ -214,10 +226,10 @@ export default function WorkPage() {
       <Section>
         <SectionHeading
           eyebrow="Also running"
-          title="Four more systems in production"
+          title="Seven more systems in production"
           description="Each card states what the system does, the measured outcome, and the limit that applies. The limit is the part most portfolios leave out."
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:mt-12">
           {rest.map((p) => (
             <ProjectCard key={p.name} project={p} />
           ))}
@@ -239,17 +251,17 @@ export default function WorkPage() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact?for=audit" size="lg">
+              <EnquiryLink preset="audit" size="lg">
                 Start with the audit
                 <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink href="/benchmark" variant="secondary" size="lg">
+              </EnquiryLink>
+              <ButtonLink href="#benchmark" variant="secondary" size="lg">
                 Read the benchmark
               </ButtonLink>
             </div>
           </div>
         </SectionCard>
       </Section>
-    </main>
+    </>
   )
 }

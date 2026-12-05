@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { createPortal } from 'react-dom'
 import { ArrowRight, CornerDownLeft, Search, Sparkles } from 'lucide-react'
 
@@ -17,17 +16,16 @@ import { cn } from '@/lib/utils'
  * listened to, so all of them were silent no-ops.
  */
 const ROUTES = [
-  { label: 'Work', hint: 'projects case studies', href: '/work' },
-  { label: 'Pricing', hint: 'cost rates quote', href: '/pricing' },
-  { label: 'Benchmark', hint: 'retrieval eval numbers', href: '/benchmark' },
-  { label: 'Free audit', hint: 'reliability measure', href: '/ai-reliability-audit' },
-  { label: 'Contact', hint: 'hire brief start', href: '/contact' },
+  { label: 'Work', hint: 'projects case studies', href: '#work' },
+  { label: 'Pricing', hint: 'cost rates quote', href: '#pricing' },
+  { label: 'Benchmark', hint: 'retrieval eval numbers', href: '#benchmark' },
+  { label: 'Free audit', hint: 'reliability measure', href: '#audit' },
+  { label: 'Contact', hint: 'hire brief start', href: '#contact' },
 ] as const
 
 type Mode = 'idle' | 'thinking' | 'answered' | 'error'
 
 export function CommandPalette() {
-  const router = useRouter()
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
   const [query, setQuery] = useState('')
@@ -46,12 +44,19 @@ export function CommandPalette() {
     abortRef.current = null
   }, [])
 
+  // Same-document jump. `router.push` would treat these as navigations and
+  // re-render the page; the anchors already carry scroll-margin-top for the
+  // fixed header, so scrolling to them directly is both correct and instant.
   const go = useCallback(
     (href: string) => {
       close()
-      router.push(href)
+      const target = document.getElementById(href.replace('#', ''))
+      if (target) {
+        target.scrollIntoView({ block: 'start' })
+        history.replaceState(null, '', href)
+      }
     },
-    [close, router],
+    [close],
   )
 
   useEffect(() => {
