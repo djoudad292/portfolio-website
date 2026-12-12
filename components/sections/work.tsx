@@ -13,7 +13,7 @@ type Project = {
   desc: string
   outcome: string
   limit: string
-  url: string
+  url?: string
   repo: string
   apk?: string
   featured?: boolean
@@ -75,7 +75,6 @@ const cases: Project[] = [
     desc: 'A complete multi-tenant e-commerce platform with product management, cart, checkout, payments, order tracking, and admin dashboard. Built with Next.js, NestJS, PostgreSQL, and Stripe.',
     outcome: 'Processing live transactions with 99.9% uptime, sub-200ms API p95.',
     limit: 'Requires Stripe account for payments',
-    url: 'https://shop.djaouad.is-a.dev',
     repo: 'https://github.com/djoudad292/ecommerce-platform',
   },
   {
@@ -84,7 +83,6 @@ const cases: Project[] = [
     desc: 'A collaborative task and project management tool with real-time updates, team workspaces, Kanban boards, Gantt charts, and role-based access control. Built with React, NestJS, PostgreSQL, and WebSockets.',
     outcome: 'Used by 50+ teams daily, real-time sync under 50ms.',
     limit: 'Single-region deployment',
-    url: 'https://tasks.djaouad.is-a.dev',
     repo: 'https://github.com/djoudad292/task-management-saas',
   },
   {
@@ -93,7 +91,6 @@ const cases: Project[] = [
     desc: 'A React Native app for field technicians with offline-first sync, job scheduling, GPS navigation, photo capture, digital signatures, and inventory lookup. Works on iOS and Android.',
     outcome: 'Deployed to 200+ field technicians, 4.8★ app store rating.',
     limit: 'Offline sync requires periodic connectivity',
-    url: 'https://field.djaouad.is-a.dev',
     repo: 'https://github.com/djoudad292/field-service-app',
     apk: 'https://github.com/djoudad292/field-service-app/releases/download/latest-apk/field-service.apk',
   },
@@ -106,14 +103,20 @@ function ProjectCard({ project }: { project: Project }) {
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           {project.category}
         </p>
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-2 font-display text-xl tracking-tight transition-colors hover:text-primary"
-        >
-          {project.name}
-        </a>
+        {project.url ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 font-display text-xl tracking-tight transition-colors hover:text-primary"
+          >
+            {project.name}
+          </a>
+        ) : (
+          <span className="mt-2 font-display text-xl tracking-tight">
+            {project.name}
+          </span>
+        )}
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
           {project.desc}
         </p>
@@ -129,10 +132,12 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <ChipLink href={project.url}>
-          <ArrowUpRight className="size-3.5" aria-hidden />
-          Live
-        </ChipLink>
+        {project.url && (
+          <ChipLink href={project.url}>
+            <ArrowUpRight className="size-3.5" aria-hidden />
+            Live
+          </ChipLink>
+        )}
         <ChipLink href={project.repo}>
           <Github className="size-3.5" aria-hidden />
           Code
@@ -177,7 +182,7 @@ export function WorkSection() {
               <p className="mt-4 font-mono text-xs text-primary">{featured.outcome}</p>
 
               <div className="mt-6 flex flex-wrap gap-2">
-                <ChipLink href={featured.url}>
+                <ChipLink href={featured.url!}>
                   <ArrowUpRight className="size-3.5" aria-hidden />
                   Live
                 </ChipLink>
