@@ -11,6 +11,7 @@ import { AboutSection } from '@/components/sections/about'
 import { AuditSection } from '@/components/sections/audit'
 import { BenchmarkSection } from '@/components/sections/benchmark'
 import { ContactSection } from '@/components/sections/contact'
+import { PricingSection } from '@/components/sections/pricing'
 import { WorkSection } from '@/components/sections/work'
 
 import { AUDIT_OFFER, TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE } from '@/lib/positioning'
@@ -142,6 +143,9 @@ export default function Home() {
 
       {/* ------------------------------------------------ Low-risk way in */}
       <AuditSection />
+
+      {/* ------------------------------------------------------------ Pricing */}
+      <PricingSection />
 
       {/* ------------------------------------------------------ How it works */}
       <Section id="process">
