@@ -21,7 +21,7 @@ type Project = {
 
 const cases: Project[] = [
   {
-    name: 'Pro AI Receptionist',
+    name: 'AI Receptionist',
     category: 'Voice & chat intake · AI',
     desc: 'A 24/7 receptionist that answers questions, books appointments and captures leads from your own documents. Measured on a 232-query retrieval benchmark, with the false-positive rate published alongside the score.',
     outcome: 'Running in production since August 2026 — lead capture, booking, and human handoff.',
@@ -32,7 +32,7 @@ const cases: Project[] = [
     featured: true,
   },
   {
-    name: 'Pro Support Agent',
+    name: 'Support Agent',
     category: 'Tier-one support · AI',
     desc: 'Handles tier-one support, checks orders, creates tickets, and escalates to humans with the full conversation attached rather than a summary of it.',
     outcome: '~92% of support questions handled by AI, ~25 hours saved per week, 0 missed bookings.',
@@ -42,7 +42,7 @@ const cases: Project[] = [
     apk: 'https://github.com/djoudad292/ai-customer-support-agent/releases/download/latest-apk/ai-customer-support.apk',
   },
   {
-    name: 'Pro Telegram CRM',
+    name: 'Telegram CRM',
     category: 'Side-effecting agent · AI',
     desc: 'An agent that reads Telegram messages, checks real stock and creates orders — behind human approval gates with a full audit trail on every write.',
     outcome: 'Side-effecting actions on inventory run under human approval.',
@@ -51,7 +51,7 @@ const cases: Project[] = [
     repo: 'https://github.com/djoudad292/ai-telegram-crm-erp',
   },
   {
-    name: 'Pro Smart PDF Workspace',
+    name: 'Smart PDF Workspace',
     category: 'Document intelligence · AI',
     desc: 'Ask your contracts, invoices and PDFs. Answers come with sources attached, and the retrieval mode that produced each one.',
     outcome: 'Document Q&A with cited sources — every answer traces back to the document.',
@@ -61,7 +61,7 @@ const cases: Project[] = [
     apk: 'https://github.com/djoudad292/smart-pdf-workspace/releases/download/latest-apk-pdf/smart-pdf.apk',
   },
   {
-    name: 'Pro HireMe MCP Server',
+    name: 'HireMe MCP Server',
     category: 'Machine-readable portfolio · AI',
     desc: 'An MCP server that exposes profile, projects and pricing so AI assistants can vet the work and file a brief on a client\'s behalf.',
     outcome: 'Protocol-level tool surface — read tools plus one rate-limited write for brief submission.',
