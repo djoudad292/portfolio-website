@@ -41,7 +41,7 @@ const limits = [
   },
   {
     t: 'Retrieval, not answer quality',
-    b: 'A question counts as answered when a gold chunk surfaces. Nothing here scores whether the written answer is correct, whether the citations support it, or how well an agent chooses between tools. Those are separate measurements and we do not claim them here.',
+    b: 'A question counts as answered when a gold chunk surfaces. Nothing here scores whether the written answer is correct, whether the citations support it, or how well an agent chooses between tools. Those are separate measurements and I do not claim them here.',
   },
   {
     t: 'Synthetic queries, not visitor logs',
@@ -182,7 +182,7 @@ export function BenchmarkSection() {
           </pre>
         </div>
         <p className="mt-4 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground">
-          The run is hermetic, so you get the same numbers we get. It exits non-zero if F1 drops
+          The run is hermetic, so you get the same numbers I get. It exits non-zero if F1 drops
           below the floor, and it runs on every push in CI — so it is a regression guard, not a
           number in a file.
         </p>
@@ -388,7 +388,7 @@ export function BenchmarkSection() {
           ))}
         </div>
         <p className="mt-6 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground">
-          Every one of those limits is also something we measure when we audit someone
+          Every one of those limits is also something I measure when I audit someone
           else&rsquo;s system — which is what the{' '}
           <a
             href="#audit"
@@ -396,7 +396,7 @@ export function BenchmarkSection() {
           >
             free reliability audit
           </a>{' '}
-          produces, on your documents rather than ours.
+          produces, on your documents rather than mine.
         </p>
       </Section>
 
@@ -404,11 +404,11 @@ export function BenchmarkSection() {
       <Section>
         <SectionCard padding="lg">
           <h2 className="font-display text-2xl tracking-tight sm:text-3xl">
-            Run it and check our work.
+            Run it and check my work.
           </h2>
           <p className="mt-3 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Clone the repo, run one command, and you get the same table. If our numbers here
-            don&rsquo;t match yours, that&rsquo;s a finding worth telling us about.
+            Clone the repo, run one command, and you get the same table. If the numbers here
+            don&rsquo;t match yours, that&rsquo;s a finding worth telling me about.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <EnquiryLink preset="build" size="lg">

@@ -11,8 +11,8 @@
  */
 export const ENQUIRY_PRESETS = {
   audit: 'Free reliability audit',
-  build: 'Scoped build',
-  agency: 'White-label delivery',
+  build: 'Scoped project',
+  role: 'Full-time / contract role',
 } as const
 
 export type EnquiryPreset = keyof typeof ENQUIRY_PRESETS

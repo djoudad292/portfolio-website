@@ -35,8 +35,8 @@ const measured = [
 ]
 
 const forWho = [
-  'A mid-market team whose AI feature works in a demo and stalls on real traffic',
-  'An agency with a client-facing AI system nobody has independently measured',
+  'A team whose AI feature works in a demo and stalls on real traffic',
+  'A founder with a client-facing AI system nobody has independently measured',
   'A team about to launch and wanting to know what breaks before customers find it',
   'Anyone who has been told a system is "working" and has never seen the numbers',
 ]
@@ -44,12 +44,12 @@ const forWho = [
 const notFor = [
   'You want a demo, a strategy deck, or a sales call. This is none of those three.',
   'You have no documents and no corpus to score against. There is nothing to measure yet.',
-  'You want a guaranteed accuracy figure in advance. We will not commit to a number we haven\'t measured on your data.',
+  "You want a guaranteed accuracy figure in advance. I will not commit to a number I haven't measured on your data.",
   'You need the answer before the audit turnaround. Then this isn\'t the right entry point.',
 ]
 
 const isNot = [
-  'Not a demo. It runs against your data, not ours.',
+  'Not a demo. It runs against your data, not mine.',
   'Not a strategy deck. There is no roadmap in it.',
   'Not a sales call. If the report says you don\'t need this yet, that\'s the report, and you keep it.',
   'Not a commitment to work together. Scoping a build without looking at your data is guessing, and you would be paying for the guess.',
@@ -69,7 +69,7 @@ export function AuditSection() {
       <Section id="audit">
         <SectionHeading
           eyebrow={`Free · ${AUDIT_OFFER.duration}`}
-          title="Most AI pilots die between the demo and production. That's the part we do."
+          title="Most AI pilots die between the demo and production. That's the part I do."
           description={
             <>
               Only 25% of enterprises have moved 40% or more of their AI pilots into production.{' '}
@@ -175,8 +175,8 @@ export function AuditSection() {
 
         <p className="mt-6 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground sm:text-base">
           Eligibility is simple: you need a real corpus, a real system to point at it, and
-          someone who owns the process for the five days. We review every audit request
-          personally and decline most. That is the filter — not a form.
+          someone who owns the process for the five days. I review every audit request
+          personally and decline when it's not a fit. That is the filter — not a form.
         </p>
       </Section>
 
@@ -211,7 +211,7 @@ export function AuditSection() {
       <Section>
         <SectionCard padding="lg">
           <h2 className="font-display text-2xl tracking-tight sm:text-3xl">
-            Send us something to measure.
+            Send me something to measure.
           </h2>
           <p className="mt-3 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground sm:text-base">
             A folder of documents, a link to a knowledge base, or a description of the system

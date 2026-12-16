@@ -14,7 +14,7 @@ export function AboutSection() {
         <SectionHeading
           eyebrow="About"
           title={AGENCY_NAME}
-          description="We build full-stack web and mobile products, and measured AI systems — RAG, LangGraph, MCP — where every claim links to something you can open and re-run."
+          description="I build full-stack web and mobile products, and measured AI systems — RAG, LangGraph, MCP — where every claim links to something you can open and re-run."
           size="4xl"
         />
       </Section>
@@ -23,7 +23,7 @@ export function AboutSection() {
         <SectionCard padding="lg">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-12">
             <div>
-              <Eyebrow tone="brand">What we do</Eyebrow>
+              <Eyebrow tone="brand">What I do</Eyebrow>
               <h2 className="mt-4 font-display text-3xl tracking-tight sm:text-4xl">
                 Full-stack software and AI engineering
               </h2>

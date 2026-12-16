@@ -159,7 +159,7 @@ export function WorkSection() {
       <Section id="work">
         <SectionHeading
           eyebrow="Selected work"
-          title="Systems we built and operate"
+          title="Systems I built and operate"
           description="Each one is measured against real documents or real usage, with the failures or limits published. No demo-only claims — every number comes from a benchmark or production metric you can verify."
           size="4xl"
         />

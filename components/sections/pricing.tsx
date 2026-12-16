@@ -67,7 +67,7 @@ const tiers: {
 ]
 
 const exclusions = [
-  'Model and cloud usage fees — billed by the provider, not by us',
+  'Model and cloud usage fees — billed by the provider, not by me',
   'Third-party licences (vector stores, transcription, telephony, payment providers)',
   'Ongoing maintenance after deliverable handover',
   'Work outside the agreed scope — quoted as a change order, never absorbed silently',
@@ -119,14 +119,14 @@ export function PricingSection() {
         <SectionHeading
           eyebrow="Pricing"
           title="A fixed price only means something if the edge of it is written down."
-          description="Three tiers, one entry offer that costs you nothing, and a published list of what each one doesn't include. No hourly billing, no estimate that becomes a change order in week three."
+          description="Two clear options: a free audit to measure where things stand, and a scoped project with a published list of what is and isn't included. No hourly billing, no surprise change orders."
           size="4xl"
         />
       </Section>
 
       {/* Tiers */}
       <Section className="pt-6 sm:pt-8">
-        <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
           {tiers.map((t) => (
             <SectionCard
               key={t.title}
@@ -198,7 +198,7 @@ export function PricingSection() {
         <SectionHeading title="Why it costs what it costs" />
         <div className="mt-6 max-w-[var(--prose-max)] space-y-5 text-base leading-relaxed text-muted-foreground">
           <p>
-            The variable is not how long we take — it&rsquo;s what breaks if we get it wrong.
+            The variable is not how long it takes — it&rsquo;s what breaks if it&rsquo;s wrong.
             Retrieval that quietly returns the wrong chunk, a tool call that executes an
             unvalidated argument, a handoff that arrives without the conversation attached:
             each one is cheap to build and expensive to discover in production, which is why
@@ -222,7 +222,7 @@ export function PricingSection() {
         <SectionCard padding="md" className="mt-8">
           <List items={notFor} tone="exclude" />
           <p className="mt-6 border-t border-border pt-4 font-mono text-xs text-muted-foreground">
-            We&rsquo;d rather lose the sale here than three weeks in.
+            I&rsquo;d rather lose the project here than three weeks in.
           </p>
         </SectionCard>
       </Section>
@@ -245,8 +245,8 @@ export function PricingSection() {
               <EnquiryLink preset="audit" size="lg">
                 Request the audit
               </EnquiryLink>
-              <EnquiryLink preset="agency" variant="secondary" size="lg">
-                White-label delivery
+              <EnquiryLink preset="build" variant="secondary" size="lg">
+                Discuss a project
               </EnquiryLink>
             </div>
           </div>

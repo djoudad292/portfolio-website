@@ -126,8 +126,8 @@ export function ContactSection() {
       <Section id="contact">
         <SectionHeading
           eyebrow="Contact"
-          title="Start a project"
-          description="Tell us what you're building. We read every brief and reply with a plan, or honest questions if the scope needs clarifying."
+          title="Let's work together"
+          description="Tell me what you're building or the role you're hiring for. I read every message and reply with a clear plan, or honest questions if the scope needs clarifying."
           size="4xl"
         />
       </Section>
@@ -165,7 +165,7 @@ export function ContactSection() {
                 required
                 value={form.email}
                 onChange={(e) => update('email', e.target.value)}
-                placeholder="you@company.com"
+                placeholder="you@example.com"
                 aria-describedby="email-hint"
               />
               <p id="email-hint" className="text-xs text-muted-foreground">
@@ -349,7 +349,7 @@ export function ContactSection() {
                 {[
                   'Brief reviewed personally — no recruiters or sequences.',
                   'You will receive a response within 3 business days.',
-                  'If it fits, we discuss freelance collaboration or role fit.',
+                  "If it's a fit, I'll reply with next steps for freelance collaboration or the role.",
                 ].map((step, i) => (
                   <li
                     key={step}

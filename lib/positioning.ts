@@ -31,10 +31,9 @@ export const PRICE_ANCHOR = "Full builds start at $3,500"
 export const PRICE_ANCHOR_NOTE =
   "Quoted after a free reliability audit, once the scope is real. No hourly surprises."
 
-// White-label / agency capacity floor. A separate tier from PRICE_ANCHOR on
-// purpose: a scoped build at $3,500 and someone else's client at $8,000 are
-// different products, and collapsing them onto one number would mislead both
-// buyers. Declared here so the two page files cannot drift apart.
+// Contract/capacity floor (kept for reference; not shown as a primary tier).
+// Separate from PRICE_ANCHOR on purpose: a scoped build and retained capacity
+// are different products.
 export const AGENCY_ANCHOR = "From $8,000 per project"
 export const AGENCY_ANCHOR_META = "or from $12,000 / month · minimum three weeks · NDA before the first call"
 
@@ -50,7 +49,7 @@ export const AUDIT_OFFER = {
   price: "Free",
   duration: "one week, target",
   durationDetail:
-    "Turnaround is a target, not a guarantee — it depends on how much of your corpus we have to turn into a goldset. A short FAQ and a 400-page knowledge base are different jobs, and we would rather say that up front than promise a day count we can't keep.",
+    "Turnaround is a target, not a guarantee — it depends on how much of your corpus we have to turn into a goldset. A short FAQ and a 400-page knowledge base are different jobs, and I'd rather say that up front than promise a day count I can't keep.",
   summary:
     "Retrieval and authorization audit on your own documents. Precision/recall/F1 against a goldset built from your corpus, refusal rate on out-of-scope questions, citation correctness, p50/p95 latency and token cost, and a server-side authorization review.",
   terms:
@@ -74,8 +73,8 @@ export const TIMEZONE_CLAIM = "Remote · UTC+1. US-East overlap: 8–11 AM ET / 
 export const BOOKING_URL =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1-n7EF-5CUR8I8eEuE6pebfNUKrKUrpWYc5dvXsj37YZL2EOFZeLSpCN9zRfXz20tZZcfyA2UJ"
 
-// Agency branding
-export const AGENCY_NAME = "Djaouad Tech & Solution Technology"
-export const AGENCY_TAGLINE = "Measured AI Systems & Full-Stack Engineering — Fixed Price"
+// Branding
+export const AGENCY_NAME = "Djaouad Frih"
+export const AGENCY_TAGLINE = "Full-Stack & AI Engineer — Measured Systems"
 export const AGENCY_DESCRIPTION =
-  "We build retrieval layers, agent loops, and full-stack web/mobile products that run on your existing infrastructure — scored against your own documents before a single prompt is written. Fixed price. Source handed over."
+  "I build retrieval layers, agent loops, and full-stack web/mobile products that run on real infrastructure — scored against real documents before a single prompt is written. Fixed price. Source handed over."

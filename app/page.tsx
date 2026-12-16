@@ -19,7 +19,7 @@ import { AUDIT_OFFER, TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE } from '@/lib/
 export const metadata: Metadata = {
   title: `${AGENCY_NAME} | ${AGENCY_TAGLINE}`,
   description:
-    'We build retrieval layers and agent loops that run on your existing Postgres estate and monolith, scored against your own documents before a single prompt is written. Source handed over.',
+    'I build retrieval layers and agent loops that run on your existing Postgres estate and monolith, scored against your own documents before a single prompt is written. Source handed over.',
   alternates: { canonical: 'https://djaouad.is-a.dev' },
 }
 
@@ -42,9 +42,9 @@ const process = [
 ]
 
 const dontDo = [
-  "We're not a full-service digital agency.",
-  "We don't start engagements without written scope and acceptance criteria.",
-  "We'll tell you if your project is a SaaS subscription rather than a build.",
+  "I don't take work without clear scope and acceptance criteria.",
+  "I don't promise accuracy numbers before measuring against your data.",
+  "I'll tell you if your problem is better solved without AI.",
 ]
 
 /**
@@ -63,11 +63,11 @@ export default function Home() {
             <Eyebrow>Measured AI systems · Full-stack engineering</Eyebrow>
 
             <h1 className="mt-6 font-display text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
-              Your AI support agent should be measured before you trust it. We build it that way.
+              Your AI support agent should be measured before you trust it. I build it that way.
             </h1>
 
             <p className="mt-6 max-w-[var(--prose-max)] text-lg leading-relaxed text-muted-foreground">
-              We build retrieval layers and agent loops that run on your existing Postgres
+              I build retrieval layers and agent loops that run on your existing Postgres
               estate and monolith, scored against your own documents before a single prompt
               is written. Source handed over.
             </p>
@@ -172,7 +172,7 @@ export default function Home() {
           <SectionHeading
             as="h2"
             eyebrow="Scope discipline"
-            title="What we don't do"
+            title="What I don't do"
             size="2xl"
           />
           <ul className="mt-6 space-y-3">
