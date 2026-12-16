@@ -72,6 +72,19 @@ const cases: Project[] = [
 ]
 
 function ProjectCard({ project }: { project: Project }) {
+  // Map project names to video files
+  const videoMap: Record<string, string> = {
+    'pro-ai-receptionist': 'receptionist-demo-pro',
+    'pro-support-agent': 'customer-support-demo-pro',
+    'pro-telegram-crm': 'telegram-crm-demo-pro',
+    'pro-smart-pdf-workspace': 'smart-pdf-demo-pro',
+    'pro-hireme-mcp-server': 'hireme-mcp-demo-pro',
+  }
+  const videoKey = Object.keys(videoMap).find(key =>
+    project.name.toLowerCase().includes(key)
+  )
+  const videoName = videoKey ? videoMap[videoKey] : 'receptionist-demo-pro'
+
   return (
     <SectionCard interactive padding="md" className="flex h-full flex-col">
       <div className="flex flex-1 flex-col">
@@ -106,23 +119,41 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        {project.url && (
-          <ChipLink href={project.url}>
-            <ArrowUpRight className="size-3.5" aria-hidden />
-            Live
+      <div className="mt-5 flex flex-col gap-3">
+        {/* Video demo */}
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">Video demo</p>
+          <video
+            controls
+            className="w-full rounded-md border border-border"
+            style={{ height: '200px', objectFit: 'cover' }}
+          >
+            <source
+              src={`/videos/${videoName}.mp4`}
+              type="video/mp4"
+            />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {project.url && (
+            <ChipLink href={project.url}>
+              <ArrowUpRight className="size-3.5" aria-hidden />
+              Live
+            </ChipLink>
+          )}
+          <ChipLink href={project.repo}>
+            <Github className="size-3.5" aria-hidden />
+            Code
           </ChipLink>
-        )}
-        <ChipLink href={project.repo}>
-          <Github className="size-3.5" aria-hidden />
-          Code
-        </ChipLink>
-        {project.apk && (
-          <ChipLink href={project.apk}>
-            <Download className="size-3.5" aria-hidden />
-            Android
-          </ChipLink>
-        )}
+          {project.apk && (
+            <ChipLink href={project.apk}>
+              <Download className="size-3.5" aria-hidden />
+              Android
+            </ChipLink>
+          )}
+        </div>
       </div>
     </SectionCard>
   )
