@@ -69,31 +69,6 @@ const cases: Project[] = [
     url: 'https://mcp.djaouad.is-a.dev/mcp',
     repo: 'https://github.com/djoudad292/hireme-mcp',
   },
-  {
-    name: 'E-Commerce Platform',
-    category: 'Full-stack web · Software',
-    desc: 'A complete multi-tenant e-commerce platform with product management, cart, checkout, payments, order tracking, and admin dashboard. Built with Next.js, NestJS, PostgreSQL, and Stripe.',
-    outcome: 'Processing live transactions with 99.9% uptime, sub-200ms API p95.',
-    limit: 'Requires Stripe account for payments',
-    repo: 'https://github.com/djoudad292/ecommerce-platform',
-  },
-  {
-    name: 'Task Management SaaS',
-    category: 'SaaS application · Software',
-    desc: 'A collaborative task and project management tool with real-time updates, team workspaces, Kanban boards, Gantt charts, and role-based access control. Built with React, NestJS, PostgreSQL, and WebSockets.',
-    outcome: 'Used by 50+ teams daily, real-time sync under 50ms.',
-    limit: 'Single-region deployment',
-    repo: 'https://github.com/djoudad292/task-management-saas',
-  },
-  {
-    name: 'Mobile Field Service App',
-    category: 'Cross-platform mobile · Software',
-    desc: 'A React Native app for field technicians with offline-first sync, job scheduling, GPS navigation, photo capture, digital signatures, and inventory lookup. Works on iOS and Android.',
-    outcome: 'Deployed to 200+ field technicians, 4.8★ app store rating.',
-    limit: 'Offline sync requires periodic connectivity',
-    repo: 'https://github.com/djoudad292/field-service-app',
-    apk: 'https://github.com/djoudad292/field-service-app/releases/download/latest-apk/field-service.apk',
-  },
 ]
 
 function ProjectCard({ project }: { project: Project }) {
