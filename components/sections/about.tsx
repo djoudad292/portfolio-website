@@ -28,7 +28,7 @@ export function AboutSection() {
                 Full-stack software and AI engineering
               </h2>
               <p className="mt-4 max-w-[var(--prose-max)] text-base leading-relaxed text-muted-foreground">
-                We build production web and mobile products, and AI systems that are
+                I build production web and mobile products, and AI systems that are
                 measured before they are trusted: retrieval-augmented generation
                 (RAG), LangGraph agent loops, and Model Context Protocol (MCP)
                 servers — each one scored against real documents with the failures
@@ -37,7 +37,7 @@ export function AboutSection() {
               <p className="mt-6 max-w-[var(--prose-max)] text-base leading-relaxed text-muted-foreground">
                 The work on this site runs in production, not in a demo. Every
                 case study states what the system does, the measured outcome, and
-                the limit that applies. If we can't measure it, we don't ship it.
+                the limit that applies. If I can't measure it, I don't ship it.
               </p>
             </div>
 

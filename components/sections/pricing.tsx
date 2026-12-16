@@ -28,10 +28,10 @@ const tiers: {
 }[] = [
   {
     label: 'Entry',
-    title: 'AI Reliability Audit',
+    title: 'Free Audit',
     price: AUDIT_OFFER.price,
     priceNote: AUDIT_OFFER.duration,
-    who: 'Teams shipping AI features who need an independent check before launch.',
+    who: 'Independent AI projects who need an objective check before proceeding.',
     bullets: [
       'Precision, recall and F1 against a goldset built from your corpus',
       'Refusal rate on out-of-scope questions',
@@ -47,7 +47,7 @@ const tiers: {
   },
   {
     label: 'Build',
-    title: 'Scoped Build',
+    title: 'Scoped Project',
     price: 'From $3,500',
     priceNote: '3–6 weeks · milestone-based',
     who: 'A deadline and a scope, with a real deliverable at the end of it.',
@@ -64,40 +64,21 @@ const tiers: {
     preset: 'build',
     featured: true,
   },
-  {
-    label: 'White-label',
-    title: 'Delivery Capacity',
-    price: AGENCY_ANCHOR,
-    priceNote: AGENCY_ANCHOR_META,
-    who: 'Software agencies and product studios with signed AI work and no one to deliver it.',
-    bullets: [
-      'You keep the client, the relationship and the margin',
-      'We own the build end to end, under your brand, in your repo or ours',
-      'Your name is on the proposal; our name is not in it',
-      'Weekly delivery at your cadence',
-      'Retrieval benchmarked against a goldset you approve',
-      'Source and infrastructure transferred to your accounts',
-    ],
-    not: 'Not a sales call, and not a seat on your client-facing calls.',
-    cta: 'Request a capacity conversation',
-    preset: 'agency',
-    featured: false,
-  },
 ]
 
 const exclusions = [
   'Model and cloud usage fees — billed by the provider, not by us',
   'Third-party licences (vector stores, transcription, telephony, payment providers)',
-  'Ongoing maintenance after the 30-day defect window',
+  'Ongoing maintenance after deliverable handover',
   'Work outside the agreed scope — quoted as a change order, never absorbed silently',
-  'A platform subscription, a per-seat charge, or any dependency on us after handover',
+  'A platform subscription, a per-seat charge, or any dependency after handover',
 ]
 
 const notFor = [
   'You want the cheapest credible option. There are cheaper ones; they will cost you more later.',
   'You want a quote before anyone looks at your data. Scoping without looking is guessing, and you\'d be paying for the guess.',
-  'You want an accuracy figure guaranteed in advance. We will not commit to a number we haven\'t measured on your corpus.',
-  'You have no deadline and no scope yet. Come back when you do — we\'d rather tell you that now than spend your time.',
+  'You want an accuracy figure guaranteed in advance. I will not commit to a number I haven\'t measured on your corpus.',
+  'You have no deadline and no scope yet. Come back when you do — I\'d rather tell you that now than spend your time.',
 ]
 
 /** Inclusions and exclusions use different markers so the two lists never
@@ -224,10 +205,10 @@ export function PricingSection() {
             the measurement work is inside the price rather than bolted on afterwards.
           </p>
           <p>
-            A cheaper quote can still carry a higher total cost, and a higher fee does not
-            prove better results. Compare the same scope, the same acceptance criteria and
-            the same handover. If a tier above doesn&rsquo;t fit, the one below will be quoted
-            honestly rather than padded up to reach it.
+            A lower fee does not guarantee better results, and a higher fee does not prove
+            better results either. Compare the same scope, the same acceptance criteria and
+            the same handover. If the chosen tier doesn't fit, I'll be honest about it rather
+            than padding up to reach it.
           </p>
         </div>
         <p className="mt-6 font-mono text-xs text-muted-foreground">

@@ -16,27 +16,27 @@ import { ENQUIRY_EVENT, ENQUIRY_PRESETS, type EnquiryPreset } from '@/lib/enquir
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
 const ENQUIRY_TYPES = [
-  'Free reliability audit',
-  'Scoped build',
-  'White-label delivery',
+  'Freelance project',
+  'Full-time role',
+  'Contract work',
   'Not sure yet',
 ] as const
 
-const TIMELINES = ['Exploring', 'Within 30 days', '1–3 months', 'Already in production'] as const
+const TIMELINES = ['Immediate', '1–4 weeks', '1–3 months', 'Long-term'] as const
 
 const BUDGETS = [
-  'Audit first / deciding',
-  '$3.5k – $7.5k',
-  '$7.5k – $15k',
-  '$15k+',
-  'Agency milestone budget',
+  'Not specified',
+  '$1–$5k',
+  '$5–$15k',
+  '$15k–$30k',
+  '$30k+',
 ] as const
 
 const emptyForm = {
   name: '',
-  company: '',
+  // Company removed - individual freelancer
   email: '',
-  enquiryType: 'Free reliability audit',
+  enquiryType: 'Freelance project',
   timeline: '',
   budget: '',
   message: '',
@@ -118,13 +118,6 @@ export function ContactSection() {
       value: 'djoudad292',
       href: 'https://github.com/djoudad292',
       icon: Github,
-      external: true,
-    },
-    {
-      label: 'LinkedIn (Owner)',
-      value: 'djaouad-frih',
-      href: 'https://www.linkedin.com/in/djaouad-frih',
-      icon: Linkedin,
       external: true,
     },
   ]
@@ -366,9 +359,9 @@ export function ContactSection() {
               </h2>
               <ol className="mt-4 space-y-3">
                 {[
-                  'We read the brief ourselves — no SDR, no sequence.',
-                  'You get a reply within one business day.',
-                  'If it fits, the free audit starts from your documents.',
+                  'Brief reviewed personally — no recruiters or sequences.',
+                  'You will receive a response within 3 business days.',
+                  'If it fits, we discuss freelance collaboration or role fit.',
                 ].map((step, i) => (
                   <li
                     key={step}
