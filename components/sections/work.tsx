@@ -16,6 +16,7 @@ type Project = {
   url?: string
   repo: string
   apk?: string
+  video: string
   featured?: boolean
 }
 
@@ -29,6 +30,7 @@ const cases: Project[] = [
     url: 'https://chat.djaouad.is-a.dev',
     repo: 'https://github.com/djoudad292/ai-virtual-receptionist',
     apk: 'https://github.com/djoudad292/ai-virtual-receptionist/releases/download/latest-apk-receptionist/ai-receptionist.apk',
+    video: '/videos/receptionist-demo-pro.mp4',
     featured: true,
   },
   {
@@ -40,6 +42,7 @@ const cases: Project[] = [
     url: 'https://customer.djaouad.is-a.dev',
     repo: 'https://github.com/djoudad292/ai-customer-support-agent',
     apk: 'https://github.com/djoudad292/ai-customer-support-agent/releases/download/latest-apk/ai-customer-support.apk',
+    video: '/videos/customer-support-demo-pro.mp4',
   },
   {
     name: 'Telegram CRM',
@@ -49,6 +52,7 @@ const cases: Project[] = [
     limit: 'Human approval gates on every write',
     url: 'https://crm.djaouad.is-a.dev/try',
     repo: 'https://github.com/djoudad292/ai-telegram-crm-erp',
+    video: '/videos/telegram-crm-demo-pro.mp4',
   },
   {
     name: 'Smart PDF Workspace',
@@ -59,6 +63,7 @@ const cases: Project[] = [
     url: 'https://docs.djaouad.is-a.dev',
     repo: 'https://github.com/djoudad292/smart-pdf-workspace',
     apk: 'https://github.com/djoudad292/smart-pdf-workspace/releases/download/latest-apk-pdf/smart-pdf.apk',
+    video: '/videos/smart-pdf-demo-pro.mp4',
   },
   {
     name: 'HireMe MCP Server',
@@ -68,23 +73,11 @@ const cases: Project[] = [
     limit: 'Protocol tooling, not a client system',
     url: 'https://mcp.djaouad.is-a.dev/mcp',
     repo: 'https://github.com/djoudad292/hireme-mcp',
+    video: '/videos/hireme-mcp-demo-pro.mp4',
   },
 ]
 
 function ProjectCard({ project }: { project: Project }) {
-  // Map project names to video files
-  const videoMap: Record<string, string> = {
-    'ai receptionist': 'receptionist-demo-pro',
-    'support agent': 'customer-support-demo-pro',
-    'telegram crm': 'telegram-crm-demo-pro',
-    'smart pdf workspace': 'smart-pdf-demo-pro',
-    'hireme mcp server': 'hireme-mcp-demo-pro',
-  }
-  const videoKey = Object.keys(videoMap).find(key =>
-    project.name.toLowerCase().includes(key)
-  )
-  const videoName = videoKey ? videoMap[videoKey] : 'receptionist-demo-pro'
-
   return (
     <SectionCard interactive padding="md" className="flex h-full flex-col">
       <div className="flex flex-1 flex-col">
@@ -125,13 +118,12 @@ function ProjectCard({ project }: { project: Project }) {
           <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">Video demo</p>
           <video
             controls
-            className="w-full rounded-md border border-border"
-            style={{ height: '200px', objectFit: 'cover' }}
+            preload="metadata"
+            playsInline
+            className="w-full rounded-md border border-border bg-black/20"
+            style={{ height: '220px', objectFit: 'cover' }}
           >
-            <source
-              src={`/videos/${videoName}.mp4`}
-              type="video/mp4"
-            />
+            <source src={project.video} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
         </div>
