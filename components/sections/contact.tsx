@@ -85,7 +85,6 @@ export function ContactSection() {
 
     const body = [
       `Name: ${form.name}`,
-      `Company: ${form.company || '—'}`,
       `Email: ${form.email}`,
       `Enquiry: ${form.enquiryType}`,
       `Timeline: ${form.timeline || '—'}`,
@@ -150,17 +149,6 @@ export function ContactSection() {
                   value={form.name}
                   onChange={(e) => update('name', e.target.value)}
                   placeholder="Your name"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="company">Company</Label>
-                <Input
-                  id="company"
-                  name="company"
-                  autoComplete="organization"
-                  value={form.company}
-                  onChange={(e) => update('company', e.target.value)}
-                  placeholder="Company or project (optional)"
                 />
               </div>
             </div>
