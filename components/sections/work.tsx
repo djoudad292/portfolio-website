@@ -152,105 +152,21 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export function WorkSection() {
-  const [featured, ...rest] = cases
-
   return (
     <>
       <Section id="work">
         <SectionHeading
           eyebrow="Selected work"
           title="Systems I built and operate"
-          description="Each one is measured against real documents or real usage, with the failures or limits published. No demo-only claims — every number comes from a benchmark or production metric you can verify."
+          description="Five AI systems in production. Each project has its own demo video, a live endpoint, source code, and a clear statement of what it does and its limits."
           size="4xl"
         />
       </Section>
 
-      {/* Featured case study */}
       <Section className="pt-4 sm:pt-6">
-        <SectionCard padding="lg" className="border-primary/25 bg-accent/30">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12">
-            <div>
-              <Eyebrow tone="brand">Longest-running AI deployment</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl tracking-tight sm:text-4xl">
-                {featured.name}
-              </h2>
-              <p className="mt-4 max-w-[var(--prose-max)] text-base leading-relaxed text-muted-foreground">
-                {featured.desc}
-              </p>
-              <p className="mt-4 font-mono text-xs text-primary">{featured.outcome}</p>
-
-              <div className="mt-6">
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
-                  Video demo
-                </p>
-                <video
-                  controls
-                  preload="metadata"
-                  playsInline
-                  className="mt-2 w-full rounded-md border border-border bg-black/20"
-                  style={{ maxHeight: '360px', objectFit: 'cover' }}
-                >
-                  <source src={featured.video} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-2">
-                <ChipLink href={featured.url!}>
-                  <ArrowUpRight className="size-3.5" aria-hidden />
-                  Live
-                </ChipLink>
-                <ChipLink href={featured.repo}>
-                  <Github className="size-3.5" aria-hidden />
-                  Code
-                </ChipLink>
-                {featured.apk && (
-                  <ChipLink href={featured.apk}>
-                    <Download className="size-3.5" aria-hidden />
-                    Android
-                  </ChipLink>
-                )}
-              </div>
-            </div>
-
-            <dl className="space-y-5 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <div>
-                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                  Benchmark
-                </dt>
-                <dd className="mt-1 font-display text-2xl tracking-tight">
-                  232 queries
-                </dd>
-                <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  45 chunks, 8 false negatives and 20 false positives published
-                </dd>
-              </div>
-              <div className="border-t border-border pt-4">
-                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                  Proven in
-                </dt>
-                <dd className="mt-1 text-sm text-foreground">
-                  Production since Aug 2026
-                </dd>
-                <dd className="mt-1 text-xs text-muted-foreground">
-                  {featured.limit}
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </SectionCard>
-      </Section>
-
-      {/* Remaining projects */}
-      <Section>
-        <SectionHeading
-          eyebrow="Also running"
-          title="Four more systems in production"
-          description="Each card states what the system does, the measured outcome, and the limit that applies. The limit is the part most portfolios leave out."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:mt-12">
-          {rest.map((p) => (
-            <ProjectCard key={p.name} project={p} />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {cases.map((project) => (
+            <ProjectCard key={project.name} project={project} />
           ))}
         </div>
       </Section>
