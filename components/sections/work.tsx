@@ -179,6 +179,22 @@ export function WorkSection() {
               </p>
               <p className="mt-4 font-mono text-xs text-primary">{featured.outcome}</p>
 
+              <div className="mt-6">
+                <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
+                  Video demo
+                </p>
+                <video
+                  controls
+                  preload="metadata"
+                  playsInline
+                  className="mt-2 w-full rounded-md border border-border bg-black/20"
+                  style={{ maxHeight: '360px', objectFit: 'cover' }}
+                >
+                  <source src={featured.video} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+
               <div className="mt-6 flex flex-wrap gap-2">
                 <ChipLink href={featured.url!}>
                   <ArrowUpRight className="size-3.5" aria-hidden />
