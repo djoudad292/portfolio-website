@@ -74,11 +74,11 @@ const cases: Project[] = [
 function ProjectCard({ project }: { project: Project }) {
   // Map project names to video files
   const videoMap: Record<string, string> = {
-    'pro-ai-receptionist': 'receptionist-demo-pro',
-    'pro-support-agent': 'customer-support-demo-pro',
-    'pro-telegram-crm': 'telegram-crm-demo-pro',
-    'pro-smart-pdf-workspace': 'smart-pdf-demo-pro',
-    'pro-hireme-mcp-server': 'hireme-mcp-demo-pro',
+    'ai-receptionist': 'receptionist-demo-pro',
+    'support-agent': 'customer-support-demo-pro',
+    'telegram-crm': 'telegram-crm-demo-pro',
+    'smart-pdf-workspace': 'smart-pdf-demo-pro',
+    'hireme-mcp-server': 'hireme-mcp-demo-pro',
   }
   const videoKey = Object.keys(videoMap).find(key =>
     project.name.toLowerCase().includes(key)
