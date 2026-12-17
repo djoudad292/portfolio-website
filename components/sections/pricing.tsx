@@ -1,8 +1,6 @@
 import { Check, X } from 'lucide-react'
 
 import {
-  AGENCY_ANCHOR,
-  AGENCY_ANCHOR_META,
   AUDIT_OFFER,
   PRICE_ANCHOR,
   PRICE_ANCHOR_NOTE,
@@ -31,7 +29,7 @@ const tiers: {
     title: 'Free Audit',
     price: AUDIT_OFFER.price,
     priceNote: AUDIT_OFFER.duration,
-    who: 'Independent AI projects who need an objective check before proceeding.',
+    who: 'A team with an existing or near-launch AI feature that needs an objective, measured evaluation before committing to a build.',
     bullets: [
       'Precision, recall and F1 against a goldset built from your corpus',
       'Refusal rate on out-of-scope questions',
@@ -58,6 +56,7 @@ const tiers: {
       'A committed test suite and a benchmark run against a goldset before handover',
       'Token and latency reporting wired in from the first milestone',
       'Source, deployment, documentation and a handover call',
+      'Full-stack delivery: Next.js/React/React Native, NestJS/Node, PostgreSQL, third-party integrations',
     ],
     not: PRICE_ANCHOR_NOTE,
     cta: 'Scope a build',

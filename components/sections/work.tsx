@@ -5,7 +5,6 @@ import { SectionCard } from '@/components/section-card'
 import { SectionHeading } from '@/components/section-heading'
 import { ButtonLink, ChipLink } from '@/components/button'
 import { EnquiryLink } from '@/components/enquiry-link'
-import { Eyebrow } from '@/components/eyebrow'
 
 type Project = {
   name: string
@@ -157,8 +156,8 @@ export function WorkSection() {
       <Section id="work">
         <SectionHeading
           eyebrow="Selected work"
-          title="Systems I built and operate"
-          description="Five AI systems in production. Each project has its own demo video, a live endpoint, source code, and a clear statement of what it does and its limits."
+          title="Selected systems I've built"
+          description="Each system links to a live demo and source code. Measured outcomes are shown where available; unbenchmarked results are noted. Every project states its explicit limits."
           size="4xl"
         />
       </Section>
@@ -180,9 +179,7 @@ export function WorkSection() {
                 Start with the audit
               </h2>
               <p className="mt-3 max-w-[var(--prose-max)] text-sm leading-relaxed text-muted-foreground sm:text-base">
-                The free reliability audit is how a case study starts — measured on your
-                documents first, scored against a goldset you approve, and the fee comes off
-                any build that follows.
+                The free reliability audit measures your system on your documents first — scored against a goldset you approve — and the fee comes off any build that follows.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">

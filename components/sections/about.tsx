@@ -14,7 +14,7 @@ export function AboutSection() {
         <SectionHeading
           eyebrow="About"
           title={AGENCY_NAME}
-          description="I build full-stack web and mobile products, and measured AI systems — RAG, LangGraph, MCP — where every claim links to something you can open and re-run."
+          description="I build retrieval systems, tool-using agents, and the full-stack products around them — where every claim links to something you can open and re-run."
           size="4xl"
         />
       </Section>
@@ -25,19 +25,13 @@ export function AboutSection() {
             <div>
               <Eyebrow tone="brand">What I do</Eyebrow>
               <h2 className="mt-4 font-display text-3xl tracking-tight sm:text-4xl">
-                Full-stack software and AI engineering
+                Document-based AI engineering, with full-stack delivery
               </h2>
               <p className="mt-4 max-w-[var(--prose-max)] text-base leading-relaxed text-muted-foreground">
-                I build production web and mobile products, and AI systems that are
-                measured before they are trusted: retrieval-augmented generation
-                (RAG), LangGraph agent loops, and Model Context Protocol (MCP)
-                servers — each one scored against real documents with the failures
-                published alongside the scores.
+                I build retrieval systems, tool-using agents, and the full-stack products around them — RAG, LangGraph agent loops, and Model Context Protocol (MCP) servers — with benchmarks and failure analyses published where available, and explicit limits stated for unbenchmarked claims.
               </p>
               <p className="mt-6 max-w-[var(--prose-max)] text-base leading-relaxed text-muted-foreground">
-                The work on this site runs in production, not in a demo. Every
-                case study states what the system does, the measured outcome, and
-                the limit that applies. If I can't measure it, I don't ship it.
+                Full-stack web and mobile delivery (Next.js, React, React Native, NestJS, PostgreSQL) supports the AI work, and scoped web/mobile/full-stack projects are also available on their own. Each selected project links to a live demo and source code. Measured outcomes are distinguished from unbenchmarked claims, and every system states its explicit limits.
               </p>
             </div>
 
@@ -56,9 +50,7 @@ export function AboutSection() {
                   Specialty
                 </dt>
                 <dd className="mt-1 text-sm leading-relaxed text-foreground">
-                  Measured AI systems — retrieval scored against goldsets,
-                  refusal rates, citation correctness, latency and cost, server-side
-                  authorization — plus full-stack web and mobile delivery
+                  Document-based AI — retrieval scored against goldsets, refusal rates, citation correctness, latency and cost, server-side authorization — with full-stack delivery (Next.js/React/React Native, NestJS, PostgreSQL, integrations)
                 </dd>
               </div>
               <div className="border-t border-border pt-4">
@@ -100,7 +92,7 @@ export function AboutSection() {
                 <ArrowRight className="size-4" aria-hidden />
               </EnquiryLink>
               <ButtonLink href="#work" variant="secondary" size="lg">
-                See the case studies
+                See selected work
               </ButtonLink>
             </div>
           </div>

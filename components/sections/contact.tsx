@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { AlertCircle, ArrowUpRight, Check, Github, Linkedin, Loader2, Mail, Send } from 'lucide-react'
+import { AlertCircle, ArrowUpRight, Check, Github, Loader2, Mail, Send } from 'lucide-react'
 
 import { email } from '@/lib/socials'
 import { Button } from '@/components/button'

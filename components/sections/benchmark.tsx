@@ -251,7 +251,8 @@ export function BenchmarkSection() {
           Best F1 is{' '}
           <span className="font-mono text-foreground">93.4% at threshold 0.2</span> — and the
           false-positive rate at that threshold is{' '}
-          <span className="font-mono text-destructive">76.9%</span>.
+          <span className="font-mono text-destructive">76.9%</span> (20/26 out-of-scope queries
+          retrieved a result at threshold 0.20; distinct from the all-user error rate).
         </p>
       </Section>
 
@@ -416,7 +417,7 @@ export function BenchmarkSection() {
               <ArrowRight className="size-4" aria-hidden />
             </EnquiryLink>
             <ButtonLink href="#work" variant="secondary" size="lg">
-              See the case studies
+              See selected work
             </ButtonLink>
           </div>
         </SectionCard>

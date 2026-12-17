@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import { Section } from '@/components/section'
 import { SectionCard } from '@/components/section-card'
@@ -14,12 +14,11 @@ import { ContactSection } from '@/components/sections/contact'
 import { PricingSection } from '@/components/sections/pricing'
 import { WorkSection } from '@/components/sections/work'
 
-import { AUDIT_OFFER, TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE } from '@/lib/positioning'
+import { AUDIT_OFFER, TIMEZONE_CLAIM, AGENCY_NAME, AGENCY_TAGLINE, AGENCY_DESCRIPTION } from '@/lib/positioning'
 
 export const metadata: Metadata = {
   title: `${AGENCY_NAME} | ${AGENCY_TAGLINE}`,
-  description:
-    'I build retrieval layers and agent loops that run on your existing Postgres estate and monolith, scored against your own documents before a single prompt is written. Source handed over.',
+  description: AGENCY_DESCRIPTION,
   alternates: { canonical: 'https://djaouad.is-a.dev' },
 }
 
@@ -60,16 +59,14 @@ export default function Home() {
       <Section className="pb-12 pt-28 sm:pb-16 sm:pt-32 lg:pt-36">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-14">
           <div className="min-w-0">
-            <Eyebrow>Measured AI systems · Full-stack engineering</Eyebrow>
+            <Eyebrow>Measured AI systems · Full-stack delivery</Eyebrow>
 
             <h1 className="mt-6 font-display text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
-              Your AI support agent should be measured before you trust it. I build it that way.
+              Move document-based AI from pilot to production—with evidence you can inspect.
             </h1>
 
             <p className="mt-6 max-w-[var(--prose-max)] text-lg leading-relaxed text-muted-foreground">
-              I build retrieval layers and agent loops that run on your existing Postgres
-              estate and monolith, scored against your own documents before a single prompt
-              is written. Source handed over.
+              I build retrieval systems, tool-using agents, and the full-stack products around them. You get measurable behavior, explicit limits, and a production handover—not an untested demo.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -77,14 +74,9 @@ export default function Home() {
                 Get the free reliability audit
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
-              <ButtonLink
-                href="https://www.linkedin.com/in/djaouad-frih"
-                external
-                variant="secondary"
-                size="lg"
-              >
-                LinkedIn (Owner)
-                <ArrowUpRight className="size-4" aria-hidden />
+              <ButtonLink href="#work" variant="secondary" size="lg">
+                See selected work
+                <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
             </div>
 
