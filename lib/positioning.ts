@@ -75,6 +75,6 @@ export const BOOKING_URL =
 
 // Branding
 export const AGENCY_NAME = "Djaouad Frih"
-export const AGENCY_TAGLINE = "AI & Full-Stack Engineer — Measured Systems"
+export const AGENCY_TAGLINE = "Independent AI & Full-Stack Engineer — Measured Systems"
 export const AGENCY_DESCRIPTION =
   "I build retrieval systems, tool-using agents, and the full-stack products around them. You get measurable behavior, explicit limits, and a production handover — not an untested demo."

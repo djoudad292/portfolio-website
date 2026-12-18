@@ -349,7 +349,7 @@ export function ContactSection() {
                 {[
                   'Brief reviewed personally — no recruiters or sequences.',
                   'You will receive a response within 3 business days.',
-                  "If it's a fit, I'll reply with next steps for freelance collaboration or the role.",
+                  "If it's a fit, I'll reply with next steps for independent freelance collaboration.",
                 ].map((step, i) => (
                   <li
                     key={step}

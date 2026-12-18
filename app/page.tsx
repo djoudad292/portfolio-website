@@ -60,6 +60,7 @@ export default function Home() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-14">
           <div className="min-w-0">
             <Eyebrow>Measured AI systems · Full-stack delivery</Eyebrow>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary mt-2">Independent freelancer · Available for direct hire</p>
 
             <h1 className="mt-6 font-display text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
               Move document-based AI from pilot to production—with evidence you can inspect.

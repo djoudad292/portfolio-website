@@ -14,7 +14,7 @@ export function AboutSection() {
         <SectionHeading
           eyebrow="About"
           title={AGENCY_NAME}
-          description="I build retrieval systems, tool-using agents, and the full-stack products around them — where every claim links to something you can open and re-run."
+          description="I'm an independent freelance AI & full-stack engineer. I build retrieval systems, tool-using agents, and the full-stack products around them — where every claim links to something you can open and re-run."
           size="4xl"
         />
       </Section>
@@ -32,6 +32,9 @@ export function AboutSection() {
               </p>
               <p className="mt-6 max-w-[var(--prose-max)] text-base leading-relaxed text-muted-foreground">
                 Full-stack web and mobile delivery (Next.js, React, React Native, NestJS, PostgreSQL) supports the AI work, and scoped web/mobile/full-stack projects are also available on their own. Each selected project links to a live demo and source code. Measured outcomes are distinguished from unbenchmarked claims, and every system states its explicit limits.
+              </p>
+              <p className="mt-6 max-w-[var(--prose-max)] text-base leading-relaxed text-muted-foreground">
+                I work independently — no agency, no subcontractors, no account managers. When you hire me, you work with me directly.
               </p>
             </div>
 
