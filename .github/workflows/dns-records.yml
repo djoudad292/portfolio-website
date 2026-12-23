@@ -1,0 +1,46 @@
+.name: Add Resend DNS Records to Cloudflare
+
+on:
+  workflow_dispatch:
+
+jobs:
+  add-dns-records:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+    steps:
+      - name: Install cloudflare SDK
+        run: npm i cloudflare
+
+      - name: Add 6 Resend DNS Records
+        run: |
+          node - <<'NODEEOF'
+          const { Cloudflare } = require('cloudflare');
+          const cf = new Cloudflare({
+            apiToken: process.env.CLOUDFLARE_API_TOKEN,
+          });
+
+          const records = [
+            { type: 'TXT', name: 'resend._domainkey', content: 'p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCoPCCDPhgqgkMWo9sSkjZK8Hu8zpj025Cjzu1GsI0M+TGXxdaJskFO81Y00B/MFmI0c3Tp8J3eEirPaLIUNtL2lughnw8RlNiUD1a8nuDVBnWQaUQ+ftDhUlVqB2VGZwloINZZ01HJVxNYLpu7r6scNpTftyUGy0qhv2YXlEzYowIDAQAB', ttl: 120 },
+            { type: 'MX', name: 'send', content: 'feedback-smtp.us-east-1.amazonses.com', priority: 10, ttl: 120 },
+            { type: 'TXT', name: 'send', content: 'v=spf1 include:amazonses.com ~all', ttl: 120 },
+            { type: 'CNAME', name: 'rsend', content: 'send.forge.rmta.net', ttl: 120 },
+            { type: 'MX', name: '@', content: 'receive.forge.rmta.net', priority: 10, ttl: 120 },
+            { type: 'TXT', name: '_dmarc', content: 'v=DMARC1; p=none;', ttl: 120 },
+          ];
+
+          for (const record of records) {
+            await cf.dnsRecords.create(
+              process.env.CLOUDFLARE_ZONE_ID,
+              record.name,
+              record.type,
+              record.content,
+              { ttl: record.ttl, priority: record.priority }
+            );
+            console.log(`✅ Added ${record.type} ${record.name}`);
+          }
+          NODEEOF
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
